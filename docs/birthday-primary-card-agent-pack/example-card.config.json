@@ -1,0 +1,71 @@
+{
+  "card": {
+    "id": "birthday-card-001",
+    "locale": "vi-VN",
+    "status": "draft",
+    "visualStatus": "assets-pending"
+  },
+  "recipient": {
+    "name": "[TÊN NGƯỜI NHẬN]",
+    "displayName": "[TÊN HIỂN THỊ]"
+  },
+  "sender": {
+    "name": "[TÊN NGƯỜI GỬI]",
+    "signature": "[CHỮ KÝ]"
+  },
+  "birthday": {
+    "title": "Chúc mừng sinh nhật",
+    "intro": "[LỜI MỞ ĐẦU NGẮN]",
+    "message": "[LỜI CHÚC SINH NHẬT CHÍNH]"
+  },
+  "personalNote": {
+    "message": "[LỜI NHẮN RIÊNG - CÓ THỂ ĐỂ TRỐNG]",
+    "memories": [],
+    "voiceMessage": null
+  },
+  "christmas": {
+    "enabled": true,
+    "message": "[LỜI CHÚC NOEL NGẮN]"
+  },
+  "theme": {
+    "concept": "birthday-editorial",
+    "palette": "warm-birthday",
+    "texture": "subtle-paper"
+  },
+  "effects": {
+    "openingReveal": true,
+    "confetti": true,
+    "snowfall": false,
+    "backgroundMusic": false,
+    "reducedMotion": false
+  },
+  "sharing": {
+    "enabled": true,
+    "allowIndexing": false
+  },
+  "assets": {
+    "birthdayHero": {
+      "assetId": "IMG-01",
+      "status": "pending-user-upload",
+      "src": null,
+      "alt": "",
+      "requiredForVisualRelease": false,
+      "fallback": "css-birthday-artwork"
+    },
+    "birthdayDecorations": [],
+    "personalPhotos": [],
+    "christmasAccent": {
+      "assetId": "IMG-06",
+      "status": "optional-pending-user-upload",
+      "src": null,
+      "alt": "",
+      "fallback": "css-seasonal-accent"
+    },
+    "senderSignature": {
+      "assetId": "IMG-07",
+      "status": "optional-pending-user-upload",
+      "src": null,
+      "alt": ""
+    }
+  }
+}
