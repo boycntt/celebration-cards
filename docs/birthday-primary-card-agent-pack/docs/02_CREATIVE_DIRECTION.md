@@ -1,142 +1,100 @@
-# 02 — Creative Brief & Visual Direction
+﻿# 02 — Creative Direction & Visual Design
 
-## 1. Creative concept
+## 1. Creative Concept
 
-**Working title:** `A Birthday Wrapped in Christmas Light`  
-**Mood:** warm, personal, celebratory, intimate, tasteful.  
-**Visual direction:** Birthday editorial card + subtle seasonal details.
+- **Working Title:** *Sinh Nhật Kim Ngân 24/12 — Cây Thông Ký Ức & Những Tấm Thiệp Nhỏ*
+- **Priority #1:** Tôn vinh **Sinh nhật 24/12 của Phan Kim Ngân (`@pkngn.25`)**.
+- **Visual Metaphor:** Một **cây thông Noel 3D phủ tuyết (*snow-flocked pine*)** được trang trí bằng **những chiếc nơ nhung đỏ (*crimson velvet bows*)** và **ánh đèn vàng champagne ấm áp** — lấy cảm hứng trực tiếp từ khoảnh khắc đời thực của chính Kim Ngân bên cây thông mùa đông. Trên cây treo **6 tấm thiệp nhỏ xinh**, mỗi tấm lưu giữ một lát cắt vẻ đẹp và lời chúc sinh nhật dành riêng cho cô.
+- **Mood:** Dịu dàng, thanh lịch, ấm áp, lãng mạn kiểu *"nàng thơ"* (*soft-spoken, poised, cozy, deeply emotional*).
 
-Thiệp phải tạo cảm giác sinh nhật là dịp được tổ chức riêng cho người nhận. Noel chỉ là bối cảnh mùa đông/ánh đèn ở xung quanh, không được biến sản phẩm thành thiệp Noel có thêm dòng Happy Birthday.
+---
 
-## 2. Recommended art direction
+## 2. Art Direction: Cozy Nàng Thơ Diorama × Tactile Paper-Craft
 
-Chọn một hướng **Editorial Birthday × Tactile Scrapbook**:
-- Birthday typography lớn, dễ đọc, có thứ bậc rõ.
-- Nền ấm, có thể dùng paper grain rất nhẹ.
-- Hình bánh sinh nhật/nến/hoa/bóng bay hoặc biểu tượng phù hợp với phong cách người nhận.
-- Dùng một vài chi tiết scrapbook có kiểm soát: ảnh Polaroid, sticker, handwritten note, tape, doodle.
-- Christmas accents: một nhánh thông nhỏ, ánh đèn vàng, một vài bông tuyết hoặc ribbon; chỉ xuất hiện ở nền/viền/đoạn kết.
-- Chuyển động mềm, ngắn và có lý do.
+### Lớp 1 — Sân khấu 3D (Snow-Flocked Birthday Stage)
+- **Cây thông Noel 3D phủ tuyết:** Tán lá xanh thông trầm ấm phủ lớp tuyết trắng mịn ở đầu cành, điểm xuyết **nơ nhung đỏ** mềm mại và dây đèn **fairy lights vàng champagne** lung linh.
+- **6 tấm thiệp treo trên cây:** Treo bằng ruy-băng vàng mảnh, đung đưa nhẹ nhàng. Mỗi tấm thiệp mang một dáng charm phù hợp với chủ đề (phong bì pastel hồng, khung Polaroid gỗ ấm, thẻ vòng nguyệt quế, khung cửa vàng đêm đông, thẻ hoa hướng dương/áo dài, thiệp hoa khô lãng mạn).
+- **Đỉnh cây — Ngôi Sao Sinh Nhật 24/12:** Tỏa ánh vàng ấm, bừng sáng rực rỡ nhất ở khoảnh khắc cao trào cuối cùng.
+- **Không gian xung quanh:** Bầu trời đêm sâu dịu, tuyết rơi chậm và hạt sáng lơ lửng tạo chiều sâu mộng mơ.
 
-Không bắt buộc phải chọn palette đỏ-xanh truyền thống. Ưu tiên palette birthday; màu Noel chỉ là accent.
+### Lớp 2 — Thiệp giấy thủ công (Tactile Paper-Craft Overlay)
+- Khi mở từng tấm thiệp, giao diện chuyển sang chất liệu **giấy kem ấm (*cream paper*)** có vân nhẹ, bo góc mềm, ảnh chân dung của Kim Ngân được lồng trong khung Polaroid hoặc viền bo cổ điển, điểm xuyết **washi tape hồng phấn/vàng kim**, dấu ngày `24.12` và chữ ký viết tay thanh thoát.
 
-## 3. Visual hierarchy
+---
 
-1. `Happy Birthday` / `Chúc mừng sinh nhật` — cấp 1.
-2. Tên người nhận — cấp 1,5; nổi bật nhưng không lấn tiêu đề.
-3. Lời chúc sinh nhật — cấp 2.
-4. Ảnh/kỷ niệm/thông điệp cá nhân — cấp 2.
-5. Christmas accent và lời chúc Noel — cấp 3.
-6. Điều khiển và metadata — cấp 4.
+## 3. Visual Hierarchy
 
-Kiểm tra bằng thumbnail hoặc squint test: khi thu nhỏ card, phải đọc được chủ đề sinh nhật trước. Nếu cây thông, `Merry Christmas` hoặc tuyết là yếu tố nổi bật nhất thì thiết kế chưa đạt.
+1. **Birthday Identity (`Phan Kim Ngân • 24/12`):** Hero Avatar + tiêu đề chúc mừng sinh nhật nổi bật ở màn hình mở đầu và badge tinh tế trên HUD.
+2. **Cây thông 3D phủ tuyết & 6 tấm thiệp phát sáng:** Tâm điểm khám phá tương tác.
+3. **Nội dung bên trong từng thiệp:** Ảnh chân dung Kim Ngân + lời chúc sinh nhật tiếng Việt chất thơ.
+4. **Ngôi Sao Đỉnh Cây (Climax):** Điểm hội tụ cảm xúc cuối cùng với bức ảnh *Under the 24/12 Wish Tree*.
+5. **HUD điều khiển:** Bộ đếm `X/6 thiệp`, nút âm thanh, nút chuyển thiệp — tinh gọn, không che khuất cây thông.
 
-## 4. Trend 2026 nên ứng dụng
+---
 
-Các xu hướng được chọn vì hỗ trợ cá nhân hóa, không phải vì cần chạy theo mọi trend:
+## 4. Modern Trends Applied (2026 Craft)
 
-| Trend | Cách áp dụng | Giới hạn |
+| Xu hướng | Cách ứng dụng cho Phan Kim Ngân (24/12) | Giới hạn kiểm soát |
 |---|---|---|
-| Imperfect by Design / Notes App Chic | Chữ viết tay, note nhỏ, doodle, chi tiết thủ công | Không làm layout bừa bộn |
-| Structured scrapbook / collage | Ảnh thật, Polaroid, tape, giấy xếp lớp | Dùng có trật tự, không che nội dung |
-| Tactile textures | Paper grain, letterpress/foil giả lập nhẹ | Không làm giảm độ tương phản |
-| Expressive typography | Tiêu đề sinh nhật lớn, chữ có cá tính | Nội dung dài phải dễ đọc |
-| Warm personal visual style | Ánh sáng ấm, màu thân thiện, ảnh đời thường | Không mặc định romantic |
-| Storytelling layout | Nội dung mở ra theo trình tự có ý nghĩa | Không kéo dài thành nhiều trang |
-| Micro-interaction | Mở thiệp, thắp nến, lật ảnh hoặc mở quà | Tối đa 1–2 tương tác chính trong MVP |
+| **Cozy Stylized 3D Diorama** | Cây thông phủ tuyết, nơ nhung đỏ, ánh sáng vàng champagne & soft bloom | Giữ số lượng polygon & particle tối ưu cho mobile |
+| **Tactile Paper-Craft & Polaroid** | Thiệp giấy kem ấm, khung ảnh Polaroid lật mặt sau, tem `24.12` | Khoảng trắng thoáng, giữ ảnh Kim Ngân làm tâm điểm |
+| **Nàng Thơ Editorial Aesthetics** | Kết hợp tông kem, hồng phấn, vàng champagne và đen cổ điển | Tránh sticker trẻ con quá đà làm mất nét thanh lịch |
+| **Emotional Micro-Interactions** | Thiệp đung đưa, camera lướt mượt, bung ánh sao khi ước nguyện 24/12 | Chuyển động êm ái, tôn trọng `prefers-reduced-motion` |
+| **Ambient Music-Box Audio** | Giai điệu hộp nhạc dịu nhẹ + tiếng chuông pha lê nhỏ khi mở thiệp | Chỉ phát sau khi bấm *Mở cây thông*, luôn có nút Mute |
 
-## 5. Recommended palette direction
+---
 
-Agent phải chọn palette phù hợp với base và hình ảnh thực tế. Có thể dùng một trong các hướng dưới đây:
+## 5. Color Palette & Design Tokens
 
-### Option A — Warm Birthday Editorial (default)
-- Cream / warm ivory: background.
-- Coral, rose, apricot hoặc burgundy: birthday accent.
-- Deep ink / charcoal: text.
-- Champagne gold: small highlight.
-- Pine green: Christmas accent only.
+Bảng màu được tinh chỉnh trực tiếp từ tủ đồ và gu thẩm mỹ trên Instagram của **Phan Kim Ngân (`@pkngn.25`)**:
 
-### Option B — Playful Celebration
-- Soft butter yellow hoặc peach: background.
-- Bright coral / raspberry: birthday focus.
-- Deep navy: typography/contrast.
-- Evergreen: tiny seasonal accent.
-
-### Option C — Elegant Evening Birthday
-- Deep plum / midnight blue: background.
-- Warm gold: birthday highlight.
-- Ivory: typography.
-- Pine / star / snow detail: Noel accent.
-
-Không triển khai đồng thời cả ba palette. Chọn một palette và hoàn thiện.
-
-## 6. Default design tokens (starting point)
-
-Đây là default để Agent có thể triển khai khi base chưa có design system phù hợp. Nếu base đã có token tốt, ưu tiên tái sử dụng và chỉ map các vai trò tương đương.
-
-### Color roles — Warm Birthday Editorial
-
-| Token role | Default | Usage |
+| Token Role | Hex | Nguồn cảm hứng & Vai trò |
 |---|---|---|
-| `color.canvas` | `#FFF8F1` | Nền chính ấm |
-| `color.surface` | `#FFFEFC` | Card/paper surface |
-| `color.ink` | `#2D2630` | Nội dung chính |
-| `color.muted` | `#756B70` | Nội dung phụ |
-| `color.birthday` | `#D95770` | Birthday focal accent |
-| `color.birthday-soft` | `#F8DDE2` | Birthday supporting surface |
-| `color.gold` | `#D7A94B` | Highlight nhỏ/foil giả lập |
-| `color.christmas` | `#315B49` | Chỉ dùng làm accent Noel |
-| `color.christmas-soft` | `#E6EFE8` | Seasonal accent background |
-| `color.border` | `#E9DED6` | Viền nhẹ |
+| `color.night-sky` | `#161424` | Nền trời đêm dịu mắt giúp ánh đèn champagne và tuyết trắng nổi bật |
+| `color.night-glow` | `#241D35` | Quầng sáng ấm phía sau cây thông |
+| `color.pine-deep` | `#1D4437` | Tán lá thông xanh trầm tạo chiều sâu |
+| `color.snow-flock` | `#F6F4F0` | Lớp tuyết mịn phủ trên cành thông và hạt tuyết rơi |
+| `color.crimson-velvet` | `#A62C3C` | Nơ nhung đỏ trên cây thông 3D — đồng điệu với ảnh Giáng sinh của Kim Ngân |
+| `color.gold-champagne` | `#F3C677` | Đèn fairy lights, ruy-băng, viền sáng thiệp & Ngôi Sao Đỉnh Cây |
+| `color.blush-pink` | `#F2A7B5` | Hồng phấn dịu — sắc màu đặc trưng trong áo dài & trang phục của Kim Ngân |
+| `color.cream-paper` | `#FFF9F2` | Bề mặt giấy kem ấm của thiệp 2D khi mở ra |
+| `color.ink-classic` | `#231D26` | Đen/than cổ điển cho chữ nội dung chính, đảm bảo độ tương phản cao |
+| `color.muted-taupe` | `#746770` | Chú thích ảnh Polaroid, ngày `24/12`, nhãn phụ |
 
-Lưu ý: `color.christmas` không được dùng làm màu hero/primary CTA. Kiểm tra contrast trước khi phát hành; điều chỉnh token nếu không đạt.
+---
 
-### Layout and type roles
+## 6. Typography
 
-- Nội dung chính có max-width vừa phải, tránh dòng chữ kéo quá dài trên desktop.
-- Hero title: responsive scale bằng CSS clamp hoặc cơ chế tương đương; không hard-code một cỡ chữ duy nhất cho mọi viewport.
-- Body copy: ưu tiên readability, line-height thoáng; tránh handwritten font cho đoạn dài.
-- Radius: dùng một hệ thống nhất quán (ví dụ soft rounded 16–24px) theo ngôn ngữ base.
-- Shadow: nhẹ, dùng để tạo chiều sâu giấy; tránh glow mạnh.
-- Decoration: giữ khoảng trống quanh title, CTA và nội dung lời chúc.
+Tối đa **3 nhóm font** hỗ trợ hoàn hảo tiếng Việt có dấu:
 
-## 7. Typography
+1. **Display Font** (*Fraunces* hoặc *Playfair Display* / *Cormorant Garamond*): Thanh lịch, nữ tính, mang chất thơ — dùng cho `"Chúc Mừng Sinh Nhật Kim Ngân"`, `"24/12"` và tiêu đề 6 tấm thiệp.
+2. **Body Font** (*Be Vietnam Pro* hoặc *Plus Jakarta Sans*): Rõ ràng, hiện đại, dễ đọc trên điện thoại cho toàn bộ lời chúc sinh nhật.
+3. **Handwritten Accent** (*Dancing Script* hoặc *Patrick Hand*): Dùng tiết chế cho dòng đề tặng (*"Gửi Kim Ngân,"*), ghi chú mặt sau Polaroid và chữ ký.
 
-- Tối đa 2–3 font families có vai trò rõ ràng.
-- Display font: tiêu đề sinh nhật.
-- Body font: nội dung dài, ưu tiên khả năng đọc tiếng Việt đầy đủ dấu.
-- Optional handwritten font: tên/chữ ký/note ngắn.
-- Phải có fallback nếu font web không tải được.
-- Kiểm tra ký tự tiếng Việt, dấu, độ rộng tên dài và chữ in hoa.
-- Không dùng handwritten font cho paragraph dài.
+---
 
-## 8. Illustration and image rules
+## 7. Photo & Asset Direction
 
-- **Ảnh nguồn sẽ do người dùng bổ sung ở bước sau.** Trong giai đoạn triển khai hiện tại, chưa có quyền tự chọn hoặc thay thế ảnh.
-- Đối tượng nhận card là nữ. Có thể sử dụng ảnh mẫu để hoàn thiện thiết kế; ưu tiên hình ảnh nữ giới phù hợp concept, tinh tế và không rập khuôn giới tính. Ảnh mẫu phải là tài nguyên có quyền sử dụng rõ ràng hoặc hình minh họa/nhân vật hư cấu được tạo riêng; không mô phỏng danh tính người nhận.
-- Agent phải tạo trước các asset slots, config mapping và `ASSET_INVENTORY.md` theo `docs/12_IMAGE_ASSET_INTAKE.md`.
-- Trước khi có ảnh cá nhân do người dùng cung cấp, dùng ảnh mẫu đã được đánh dấu `SAMPLE`/`DEMO` hoặc CSS composition để hoàn thiện giao diện. Asset mẫu phải nằm trong thư mục riêng và được khai báo qua manifest để thay thế không cần sửa component. Không được gọi ảnh mẫu là ảnh/kỷ niệm thật của người nhận. Không để broken image hoặc khung ảnh rỗng.
-- Không đưa placeholder vào bản published. Nếu asset tùy chọn chưa có, ẩn phần tùy chọn hoặc dùng fallback đã thiết kế. Nếu asset được xác định là cần thiết cho art direction cuối, giữ trạng thái `ASSETS_PENDING` cho đến khi người dùng bổ sung.
-- Khi người dùng cung cấp ảnh, giữ file gốc, tạo bản tối ưu theo pipeline của repo, kiểm tra crop/focal point và xác nhận quyền sử dụng.
-- Không dùng nhân vật, logo hoặc artwork có bản quyền nếu không có quyền sử dụng.
-- Tách ảnh nội dung và asset trang trí.
-- Mọi ảnh có vai trò thông tin phải có alt text phù hợp; ảnh trang trí dùng alt rỗng nếu phù hợp với framework.
+- Sử dụng bộ **8 ảnh tuyển chọn từ `@pkngn.25`** (chi tiết filename và quy cách xử lý nằm trong `12_IMAGE_ASSET_INTAKE.md` và `06_CONTENT_AND_DATA_SCHEMA.md`):
+  - **1 Hero Avatar** cho màn hình chào mừng & badge sinh nhật.
+  - **6 Ảnh Thiệp Treo** tương ứng với 6 sắc thái cảm xúc của Kim Ngân.
+  - **1 Ảnh Star Climax** (*Under the 24/12 Wish Tree*) cho khoảnh khắc kết thúc trên đỉnh cây.
+- Giữ tỷ lệ khung hình tôn trọng bố cục chân dung (4:5 hoặc 3:4) với `object-fit: cover` và focal point tập trung vào gương mặt/nụ cười của Kim Ngân.
 
-## 9. Motion principles
+---
 
-- Motion phục vụ reveal, chuyển cảnh hoặc nhấn điểm quan trọng.
-- Không chạy đồng thời nhiều hiệu ứng nặng.
-- Không tự phát audio.
-- Hỗ trợ `prefers-reduced-motion` hoặc setting tương đương.
-- Khi motion bị tắt, thứ tự nội dung và chức năng vẫn hoàn chỉnh.
-- Không dùng animation vô hạn gây mất tập trung; snowfall nếu có phải nhẹ và có thể tắt.
+## 8. Motion & Audio Principles
 
-## 10. Visual anti-patterns
+- **Camera Glide:** Lướt êm (`cubic-out` ~650ms) khi focus vào từng tấm thiệp, không xoay giật gây chóng mặt.
+- **Idle Motion:** 6 tấm thiệp đung đưa nhẹ theo biên độ nhỏ; thiệp chưa mở có hào quang vàng champagne/hồng phấn nhấp nháy dịu; thiệp đã mở giữ ánh sáng ấm ổn định.
+- **Reduced Motion:** Giảm mật độ tuyết, tắt đung đưa thiệp, dùng crossfade nhẹ khi mở thiệp.
+- **Audio:** Nhạc nền hộp nhạc nhẹ nhàng kết hợp tiếng chuông nhỏ khi mở thiệp; chỉ bật sau tương tác đầu tiên và luôn có nút tắt/mở rõ ràng.
 
-- Noel chiếm hero hoặc xuất hiện trước sinh nhật.
-- Cây thông lớn hơn bánh sinh nhật hoặc biểu tượng sinh nhật.
-- Quá nhiều font, sticker, particle, gradient và glow cùng lúc.
-- Hiệu ứng làm chữ khó đọc.
-- Mọi màn hình đều có animation.
-- Layout trông như template đại trà chỉ đổi tên.
-- Ảnh mẫu không có quyền sử dụng rõ ràng hoặc bị trình bày như ảnh thật/kỷ niệm thật của người nhận.
+---
+
+## 9. Visual Anti-Patterns
+
+- Biến cây thông thành chủ đề Giáng sinh thuần túy mà làm mờ thông điệp **Sinh nhật Kim Ngân 24/12**.
+- Dùng màu neon gắt hoặc hiệu ứng lấp lánh quá mức làm lấn át vẻ dịu dàng, thanh lịch của Kim Ngân.
+- Cắt xén ảnh làm mất gương mặt hoặc nụ cười trong các khung Polaroid/thiệp.
+- Che khuất chữ lời chúc bằng sticker hoặc nền giấy quá tối.

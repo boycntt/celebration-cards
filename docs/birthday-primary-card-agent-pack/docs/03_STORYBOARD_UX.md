@@ -1,126 +1,103 @@
-# 03 — Storyboard & UX Specification
+﻿# 03 — Storyboard & UX Specification
 
-## 1. Recipient journey
+## 1. Recipient Journey (Hành trình sinh nhật 24/12 của Phan Kim Ngân)
 
-**Open link → nhận ra đây là thiệp sinh nhật dành cho mình → khám phá lời chúc → xem chi tiết cá nhân → nhận lời chúc Noel ngắn ở phần kết → replay/share/close.**
+**Mở link → Chào đón Sinh nhật Kim Ngân (24/12) với Hero Avatar → Bấm "Mở cây thông sinh nhật" → Xoay & ngắm Cây thông Noel 3D phủ tuyết, nơ nhung đỏ → Chạm mở 6 tấm thiệp treo trên cây (6 lát cắt ký ức & lời chúc) → Mở khóa & Thắp sáng Ngôi Sao Đỉnh Cây (Khoảnh khắc *Under the 24/12 Wish Tree*) → Ước nguyện sinh nhật 24/12 → Xem lại / Chia sẻ.**
 
-Không bắt buộc người nhận phải đăng nhập, điền form hoặc cấp quyền microphone/camera.
+Không yêu cầu đăng nhập, không form, không xin quyền camera/micro.
 
-## 2. Story structure
+---
 
-Dùng tối đa bốn đoạn nội dung. Có thể triển khai thành một trang cuộn hoặc các state của card tùy cấu trúc base; không ép phải tạo routing mới.
+## 2. Scene-by-Scene Storyboard
 
-### State 0 — Loading / fallback
-- Hiển thị nền và nội dung fallback ngắn.
-- Tránh màn hình trắng lâu.
-- Nếu asset lỗi, tiếp tục hiện phần văn bản và CTA chính.
+### State 0 — Loading & Gentle Entrance
+- **Hiển thị:** Nền trời đêm `#161424`, biểu tượng ngôi sao vàng xoay nhẹ cùng dòng chữ: *"Đang thắp đèn cây thông sinh nhật 24/12 cho Kim Ngân..."*.
+- **Fallback:** Đảm bảo không bị kẹt màn hình trắng; hiển thị nội dung chào mừng ngay khi cảnh 3D sẵn sàng.
 
-### State 1 — Birthday Cover / Hero (primary)
-**Mục tiêu:** Người nhận hiểu ngay đây là sinh nhật của họ.
+### State 1 — Birthday Welcome Cover (Màn hình chào mừng — Priority #1: Sinh nhật 24/12)
+- **Thị giác:** Cây thông Noel 3D phủ tuyết với nơ nhung đỏ xoay chậm phía sau lớp phủ mờ ấm áp.
+- **Nội dung:**
+  - **Hero Avatar Badge** (ảnh `846087071_18197988874389933_3042435843782001203_n.jpg` bo tròn viền vàng champagne).
+  - Nhãn nhỏ: `24 / 12 • Happy Birthday`
+  - Tiêu đề chính: **Chúc Mừng Sinh Nhật Kim Ngân**
+  - Lời mở đầu dịu dàng: *"Giữa đêm đông 24/12, có một cây thông nhỏ lưu giữ 6 tấm thiệp và những khoảnh khắc thật đẹp dành riêng cho bạn."*
+  - CTA chính: **Mở cây thông sinh nhật ✨**
+- **Tương tác:** Bấm CTA để ẩn lớp phủ, thắp sáng toàn bộ đèn champagne trên cây, thả tuyết rơi nhẹ và bắt đầu bản nhạc hộp nhạc dịu êm.
 
-Nội dung:
-- `Happy Birthday` hoặc `Chúc mừng sinh nhật`.
-- Tên người nhận.
-- Một câu mở đầu ngắn.
-- Birthday visual: cake/candle/balloon/flower/confetti tùy art direction.
-- Christmas accent rất nhỏ ở nền hoặc viền; không đặt thành heading.
-- CTA: `Mở thiệp` / `Open your card`.
+### State 2 — Interactive 3D Tree Exploration (Khám phá cây thông & 6 tấm thiệp treo)
+- **Không gian 3D:** Cây thông phủ tuyết, điểm nơ nhung đỏ và dây đèn vàng ấm. **6 tấm thiệp treo** được bố trí xoắn ốc đều quanh các tầng tán cây để Kim Ngân xoay góc nào cũng thấy thiệp phát sáng mời gọi.
+- **HUD tối giản:**
+  - Góc trên trái: Mini Avatar + `Kim Ngân • 24/12` + bộ đếm `Đã mở 0/6 thiệp`.
+  - Góc trên phải: Nút bật/tắt âm thanh (`BGM/SFX`).
+  - Gợi ý ngắn (tự ẩn sau lần chạm đầu tiên): *"Xoay cây thông và chạm vào 6 tấm thiệp phát sáng nhé ✨"*.
+  - Góc dưới: Nút **Mở thiệp tiếp theo** giúp nhảy nhanh tới tấm thiệp chưa mở tiếp theo (hỗ trợ hoàn hảo cho mobile & bàn phím).
 
-Tương tác:
-- Click/tap CTA để reveal nội dung chính.
-- Có thể dùng envelope/card flip nếu base hỗ trợ; không được làm người nhận bối rối.
+### State 3 — 6 Hanging Cards Story Arc (Khám phá từng tấm thiệp treo)
 
-### State 2 — Main Birthday Message (primary)
-**Mục tiêu:** Truyền tải lời chúc chính.
+Mỗi lần chạm một tấm thiệp treo: phát tiếng chuông pha lê nhẹ → camera 3D lướt mượt tới góc cận cảnh → mở thiệp giấy thủ công kem ấm hiển thị ảnh của Kim Ngân cùng lời chúc:
 
-Nội dung:
-- Tiêu đề sinh nhật.
-- Lời chúc chính 2–5 câu (độ dài thực tế do người gửi quyết định).
-- Có thể thêm bánh/nến hoặc hiệu ứng confetti ngắn.
-- Không tự chèn tuổi hoặc thành tựu không được cung cấp.
+1. **Card 1 — "Blush & Golden Glow" (Thiệp Sinh Nhật Mở Đầu)**
+   - *Ảnh:* `674566054_18179985448389933_429598707316489471_n.jpg` *(Áo organza hồng phấn dưới ánh đèn vàng ấm)*.
+   - *Nội dung & Cảm xúc:* Lời chúc mừng sinh nhật 24/12 chính thức — chúc Kim Ngân luôn rạng rỡ, dịu dàng và tỏa sáng ấm áp như chính khoảnh khắc này.
+2. **Card 2 — "Warm Café Afternoon" (Góc Bình Yên)**
+   - *Ảnh:* `858088663_18199329370389933_5798875791374018547_n.jpg` *(Váy kem bên khung cửa sổ gỗ & ánh đèn café ấm)*.
+   - *Tương tác:* Lật nhẹ góc ảnh Polaroid để xem dòng ghi chú viết tay về những buổi chiều bình yên, không vội vã.
+3. **Card 3 — "Sunlit 24/12 Wreath" (Nắng Ấm Ngày Sinh Nhật)**
+   - *Ảnh:* `651724168_18003858983887784_8827701861742599097_n.jpg` *(Nụ cười hiền dưới nắng vàng bên vòng nguyệt quế Giáng sinh)*.
+   - *Nội dung & Cảm xúc:* Nhắc về sự giao thoa kỳ diệu của ngày 24/12 — khi nắng ấm và nụ cười của Kim Ngân làm mùa đông trở nên thật dịu dàng.
+4. **Card 4 — "Grand Winter Eve" (Dạ Tiệc Đêm Đông)**
+   - *Ảnh:* `656227909_18095880305074441_9094351197113051020_n.jpg` *(Đầm đen trễ vai thanh lịch giữa hai cây thông phủ tuyết & nơ đỏ)*.
+   - *Nội dung & Cảm xúc:* Tôn vinh nét kiêu sa, điềm đạm của nhân vật chính trong đêm sinh nhật 24/12.
+5. **Card 5 — "Pastel Blooms & Heritage" (Những Điều Dễ Thương & Hy Vọng)**
+   - *Ảnh:* `663276148_18188415862371079_5496716240964746835_n.jpg` *(Áo dài hồng pastel bên xe hoa hướng dương & hồng phấn)*.
+   - *Tương tác:* Chạm nút nhỏ trên thiệp để thả hiệu ứng **cánh hoa & ánh sao pastel**, gửi gắm lời chúc một tuổi mới ngập tràn hoa thơm và niềm vui thuần khiết.
+6. **Card 6 — "Floral Dreamscape" (Lời Nhắn Dịu Dàng Trước Giờ Thắp Sao)**
+   - *Ảnh:* `651892772_18096182504512713_4868898724784786529_n.jpg` *(Đầm đen đính đá dưới vòm hoa khô & hoa hồng pastel)*.
+   - *Tương tác:* Mở niêm phong sáp/nơ nhỏ để đọc lời nhắn chân thành nhất trước khi bước vào khoảnh khắc đỉnh cây.
 
-Tương tác:
-- Tối đa một tương tác nổi bật, ví dụ nhấn để thắp/sáng nến hoặc mở lời chúc.
-- Nếu tương tác không khả thi trên thiết bị, nội dung vẫn tự hiển thị.
+### State 4 — Emotional Climax: Thắp Sáng Ngôi Sao 24/12 ("Under the 24/12 Wish Tree")
+- **Điều kiện:** Khi cả 6 tấm thiệp đã được mở (hoặc khi Ngôi Sao Đỉnh Cây phát sáng rực rỡ mời gọi Kim Ngân chạm vào).
+- **Khoảnh khắc cao trào:**
+  1. Camera nâng mượt lên đỉnh cây thông 3D.
+  2. **Ngôi Sao Đỉnh Cây** bừng sáng vàng champagne, lan tỏa ánh sáng xuống toàn bộ tán thông phủ tuyết và nơ nhung đỏ kèm mưa sao nhẹ.
+  3. Mở ra **Tấm Thiệp Sinh Nhật Đặc Biệt Cuối Cùng** với bức ảnh biểu tượng:
+     - *Ảnh:* `655065231_18112300498707432_2309257905924735571_n.jpg` *(Kim Ngân đứng trước cây thông phủ tuyết khổng lồ với nơ nhung đỏ và đèn vàng ấm)*.
+     - *Nội dung:* Lời chúc sinh nhật 24/12 sâu lắng nhất + chữ ký người gửi.
+     - *Tương tác:* Nút **"Nhắm mắt & Ước một điều ước 24/12 🎂✨"** — chạm vào để thả chùm ánh sao bay lên bầu trời đêm.
+     - *Hành động kết:* **Ngắm lại cây thông**, **Xem lại từ đầu (Replay)** và **Chia sẻ**.
 
-### State 3 — Personal Moment (primary support)
-**Mục tiêu:** Tạo dấu ấn riêng ngoài lời chúc chung.
+---
 
-Nội dung chọn lọc:
-- Một lời nhắn riêng.
-- Một ảnh chính hoặc 1–3 ảnh kỷ niệm nếu được người dùng cung cấp ở bước sau.
-- Chú thích ảnh hoặc một câu gợi nhớ.
-- Trong giai đoạn chưa có ảnh cá nhân, được dùng ảnh mẫu phù hợp với đối tượng nữ để hoàn thiện bố cục. Phải gắn nhãn SAMPLE/DEMO trong inventory và không mô tả ảnh đó như người nhận. Người dùng sẽ thay bằng ảnh chính thức sau.
-- Voice note tùy chọn, chỉ phát khi người nhận bấm.
+## 3. Navigation & 3D Ergonomics
 
-Tương tác tùy chọn:
-- Lật Polaroid để xem ghi chú.
-- Mở hộp quà để hiện một secret message.
+- **OrbitControls:** Xoay ngang 360° mượt mà; giới hạn góc nghiêng dọc (`polarAngle`) và khoảng cách zoom (`minDistance`/`maxDistance`) để cây thông luôn cân đối trong khung hình.
+- **Hỗ trợ tiếp cận:** Nút **Mở thiệp tiếp theo** và điều hướng bàn phím (`Tab` / `Enter` / `Esc`) giúp mở đủ 6 thiệp và Ngôi Sao mà không bắt buộc phải kéo xoay 3D.
 
-Không bắt buộc phải có cả gallery, voice, gift reveal. Chọn tối đa hai để không làm card nặng.
+---
 
-### State 4 — Christmas Accent & Closing (secondary)
-**Mục tiêu:** Đưa Noel vào như lời chúc phụ, đóng lại trải nghiệm.
+## 4. Responsive Behavior
 
-Nội dung:
-- Một câu chuyển ngắn, ví dụ: `Và giữa mùa Giáng sinh này...`.
-- Lời chúc Noel ngắn 1–2 câu.
-- Chi tiết trang trí nhỏ: đèn ấm, nhánh thông, tuyết nhẹ hoặc ngôi sao.
-- Chữ ký người gửi.
-- CTA: `Xem lại` / `Replay` và `Chia sẻ` nếu hỗ trợ.
+- **Mobile (Portrait — ưu tiên hàng đầu):** Cây thông đặt tâm hơi cao để chừa chỗ cho HUD dưới; vùng chạm (*hit proxy*) của 6 thiệp 3D đủ rộng cho ngón tay; thiệp giấy 2D chiếm ~90% chiều rộng, tối đa `84dvh`, ảnh giữ tỷ lệ đứng hài hòa và cuộn mượt nếu cần.
+- **Desktop:** Khung cảnh đêm tuyết rộng mở quanh cây thông; thiệp 2D căn giữa với `max-width: 480px–520px`, đổ bóng giấy mềm mại.
 
-Quy tắc: phần này ngắn hơn rõ rệt so với phần sinh nhật. Không mở thêm một storyline Giáng sinh riêng.
+---
 
-## 3. Navigation
+## 5. Interaction Map
 
-- Ưu tiên scroll tự nhiên hoặc next/back rõ ràng.
-- Nếu dùng slide/scene, có chỉ báo tiến trình nhẹ và điều khiển next/back.
-- Không tự chuyển scene quá nhanh.
-- Không khóa người nhận trong animation.
-- Hỗ trợ replay từ đầu.
-- Không đặt CTA share trước khi người nhận xem được lời chúc chính.
-
-## 4. Responsive behavior
-
-### Mobile
-- Birthday title và recipient name phải nằm trong vùng nhìn đầu tiên.
-- CTA đủ lớn để chạm.
-- Không phụ thuộc hover.
-- Tránh ảnh ngang quá rộng làm phần chữ bị thu nhỏ.
-- Ưu tiên một cột; gallery có thể xếp dọc hoặc carousel có điều khiển.
-
-### Desktop
-- Có thể dùng composition rộng hơn, nhưng không được đổi thứ tự đọc.
-- Tránh stretch card thành dashboard/webpage thông thường.
-- Giữ vùng nội dung chính có giới hạn chiều rộng hợp lý.
-
-## 5. Interaction map
-
-| Trigger | Result | Fallback |
+| Hành động | Phản hồi 3D & UI | Fallback / Lưu ý |
 |---|---|---|
-| Tap `Mở thiệp` | Reveal birthday content | Nội dung luôn có thể đọc nếu JS animation lỗi |
-| Tap candle/action | Một hiệu ứng sinh nhật ngắn | Không yêu cầu microphone |
-| Tap memory card | Hiện ảnh/chú thích hoặc lật card | Chú thích hiển thị ngay trên mobile nếu flip khó dùng |
-| Tap voice play | Phát voice message | Nếu thiếu audio thì ẩn control |
-| Tap replay | Reset state về cover | Không tải lại toàn bộ app nếu không cần |
-| Tap share | Dùng native share hoặc copy URL | Fallback copy URL |
+| Bấm **Mở cây thông sinh nhật** | Ẩn cover, thắp đèn cây thông, bật tuyết & nhạc hộp nhạc | Giữ tắt tiếng nếu trình duyệt chặn, cho phép bật qua nút loa |
+| Kéo / Chụm trên cây 3D | Xoay 360° & zoom mượt quanh cây thông phủ tuyết | Có nút **Mở thiệp tiếp theo** thay thế thao tác xoay |
+| Chạm 1 trong 6 thiệp treo | Camera glide tới thiệp, phát chime, mở thiệp giấy + ảnh Kim Ngân | Nếu `reduced-motion` bật, chuyển cảnh bằng fade nhẹ |
+| Lật Polaroid / Mở niêm phong / Thả hoa | Hiện ghi chú viết tay hoặc bung hiệu ứng nhẹ | Luôn có nút bấm rõ ràng trên mobile, không phụ thuộc hover |
+| Chạm **Ngôi Sao Đỉnh Cây** | Camera lên đỉnh cây, bừng sáng ngôi sao, mở thiệp *Under the 24/12 Wish Tree* | Có thể đóng thiệp để tiếp tục ngắm cây thông 3D |
+| Bấm **Ước một điều ước 24/12** | Phóng chùm ánh sao lên trời đêm + thông điệp chúc mừng | Hoạt động trọn vẹn ngay cả khi giảm hiệu ứng |
 
-## 6. Content placement rules
+---
 
-- Birthday hero: đầu tiên.
-- Birthday message: trước memory hoặc seasonal wish.
-- Personal moment: sau lời chúc chính.
-- Christmas: cuối cùng hoặc làm background accent xuyên suốt ở cường độ thấp.
-- Sender signature: cuối card.
+## 6. Edge Cases & Fallbacks
 
-## 7. Edge cases
-
-- Tên rất dài: wrap đúng, không cắt mất dấu.
-- Chưa có ảnh cá nhân: dùng ảnh mẫu có quyền sử dụng hoặc minh họa nhân vật nữ hư cấu, kèm nhãn SAMPLE/DEMO; ghi rõ asset cần thay trong `ASSET_INVENTORY.md`.
-- Có ảnh sau này: map đúng asset slot, kiểm tra crop, caption, alt text và responsive.
-- Ảnh lỗi: fallback độc lập; không làm mất Birthday message hoặc CTA.
-- Không có voice: không render audio player.
-- Không có lời nhắn riêng: bỏ section hoặc dùng cấu hình cho phép; không bịa nội dung.
-- Font lỗi: fallback vẫn giữ hierarchy.
-- Animation lỗi hoặc reduced motion: hiển thị nội dung tĩnh.
-- Người nhận refresh giữa chừng: card không bị kẹt ở trạng thái loading.
+- **Thiết bị yếu / WebGL hạn chế:** Giảm mật độ tuyết & tắt bloom nặng, giữ nguyên khả năng xoay cây và mở đủ 6 thiệp + Ngôi Sao.
+- **Đang chờ đồng bộ ảnh từ `pkn_files`:** Hiển thị khung chờ thanh lịch mang màu kem/hồng phấn của Kim Ngân, tuyệt đối không để broken image.
+- **Chữ tiếng Việt dài / màn hình nhỏ:** Thiệp 2D hỗ trợ cuộn mượt bên trong, không cắt mất dấu thanh điệu tiếng Việt.
+- **Refresh giữa chừng:** Khởi động lại sạch sẽ tại State 1, không kẹt ở màn hình loading.

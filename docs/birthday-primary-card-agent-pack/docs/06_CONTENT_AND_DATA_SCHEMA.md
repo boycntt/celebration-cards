@@ -1,137 +1,337 @@
-# 06 — Content & Data Contract
+﻿# 06 — Content & Data Schema (Phan Kim Ngân — `@pkngn.25` — 24/12)
 
-## 1. Content principles
+## 1. Nguyên tắc nội dung (Single-Character & Birthday-First Scope)
 
-- Ngôn ngữ mặc định: tiếng Việt tự nhiên, đúng dấu.
-- Đối tượng nhận là nữ, nhưng tone không được tự suy ra từ giới tính hoặc quan hệ.
-- Không tự tạo tuổi, thành tích, kỷ niệm, biệt danh hoặc sự kiện đời thực.
-- Nội dung sinh nhật là lời chúc chính; Noel là một lời chúc ngắn ở phần kết.
-- Placeholder phải được nhận diện rõ và không được publish nguyên trạng.
-- Đối tượng nhận card là nữ. Agent có thể dùng ảnh mẫu/demo phù hợp để hoàn thiện giao diện trước; người dùng sẽ thay ảnh chính thức sau. Phải phân biệt sample asset với personal asset trong schema/manifest.
-- Config phải phân biệt asset đang chờ upload với asset đã được duyệt và tải thành công.
-- AI có thể gợi ý câu chữ nhưng không được tự điền dữ liệu cá nhân không có nguồn.
+- **Nhân vật duy nhất:** Toàn bộ schema, dữ liệu và giao diện chỉ phục vụ **Phan Kim Ngân (`@pkngn.25`)** nhân dịp **Sinh nhật 24/12** trên sân khấu **Cây thông Noel 3D phủ tuyết**.
+- **Ưu tiên số 1 (Birthday-First):** Lời chúc sinh nhật luôn là trọng tâm mở đầu và kết thúc; không khí Giáng sinh (cây thông phủ tuyết, nơ nhung đỏ crimson, đèn fairy lights vàng champagne) đóng vai trò không gian ấm áp tôn vinh ngày 24/12 của Ngân.
+- **Phong cách & Giọng điệu ("Nàng thơ" dịu dàng):** Tiếng Việt tự nhiên, đúng dấu 100%, giọng văn nhẹ nhàng, tinh tế, ấm áp và chân thành — phù hợp với thẩm mỹ kem (cream), hồng phấn (blush pink), vàng champagne và đen cổ điển của Kim Ngân. Không tự bịa tuổi tác hay sự kiện đời thực chưa được xác nhận.
+- **Bộ 8 ảnh tuyển chọn:** Sử dụng chính xác 8 ảnh từ bộ sưu tập Instagram `@pkngn.25` (`pkn_files`) đã phân tích ở `#15`: 1 Hero Avatar Badge, 6 ảnh trên 6 tấm thiệp treo, và 1 ảnh Star Climax Memory.
 
-## 2. Content fields
+---
 
-| Field | Required | Description |
-|---|---|---|
-| recipient.name | Có | Tên hiển thị người nhận |
-| sender.name | Có | Tên người gửi hoặc chữ ký |
-| birthday.title | Có | Ví dụ: Chúc mừng sinh nhật / Happy Birthday |
-| birthday.intro | Không | Dòng mở đầu ngắn |
-| birthday.message | Có | Lời chúc chính |
-| personalNote.message | Không | Lời nhắn riêng |
-| personalNote.memories[] | Không | Ảnh + caption nếu có |
-| christmas.message | Có trong phiên bản kết hợp | Lời chúc Noel ngắn |
-| theme.concept | Có | Mã concept |
-| theme.palette | Có | Mã palette |
-| effects.* | Không | Các hiệu ứng bật/tắt |
+## 2. TypeScript Data Schema
 
-## 3. Suggested JSON configuration
+Schema được thiết kế gọn nhẹ, sẵn sàng import trực tiếp vào `src/features/kim-ngan-tree/data/kimNgan2412.ts`:
 
-Schema logic tham khảo; Agent phải map vào data model hiện có, không thêm thư viện schema nếu không cần.
+```typescript
+export type OrnamentStyle =
+  | 'envelope'      // Phong bì thiệp kem-hồng treo ruy-băng nhung đỏ
+  | 'polaroid'      // Khung ảnh kỷ niệm mini
+  | 'star-tag'      // Thẻ ngôi sao vàng champagne
+  | 'bauble-card'   // Quả châu Giáng sinh kèm thẻ chúc
+  | 'gift-tag';     // Thẻ quà tặng giấy thủ công
+
+export type CardCategory =
+  | 'birthday-wish' // Lời chúc sinh nhật 24/12 (ưu tiên #1)
+  | 'christmas-eve' // Lời chúc đêm Giáng sinh ấm áp
+  | 'memory-photo'  // Khoảnh khắc / ảnh kỷ niệm
+  | 'mini-note'     // Lời nhắn dịu dàng
+  | 'secret-wish';  // Điều ước tuổi mới
+
+export type AssetStatus = 'ready' | 'pending-intake' | 'sample';
+
+export interface MemoryMediaAsset {
+  status: AssetStatus;
+  /** Đường dẫn runtime trong public/assets/kim-ngan-2412/ */
+  src: string | null;
+  /** Tên file gốc trong c:\Users\CNTT-TUANNT3\Downloads\pkn_files\ */
+  sourceFilename: string;
+  alt: string;
+  caption?: string;
+  aspectRatio?: '1:1' | '4:5' | '4:3';
+}
+
+export interface HangingCardItem {
+  id: string;
+  order: number;
+  category: CardCategory;
+  ornamentStyle: OrnamentStyle;
+  /** Tọa độ 3D trên tán cây thông [x, y, z] */
+  position3D: [number, number, number];
+  /** Góc xoay hướng mặt thiệp ra ngoài tán cây (radian) */
+  rotationY: number;
+  /** Màu dây ruy-băng & điểm nhấn */
+  accentColor: string;
+  /** Nhãn ngắn hiển thị khi hover/tooltip */
+  badgeLabel: string;
+  /** Tiêu đề bên trong thiệp */
+  title: string;
+  /** Dòng mở đầu ngắn */
+  intro?: string;
+  /** Nội dung lời chúc chính */
+  message: string;
+  /** Chữ ký hoặc tên người gửi cho tấm thiệp này */
+  signature: string;
+  /** Ảnh kỷ niệm của Kim Ngân đính kèm trên thiệp */
+  media: MemoryMediaAsset;
+  /** Hiệu ứng cảm xúc khi mở thiệp */
+  microInteraction: 'sparkle' | 'heart-pop' | 'confetti' | 'snow-burst';
+}
+
+export interface StarClimaxConfig {
+  starTitle: string;
+  recommendedCardsBeforeClimax: number;
+  allowDirectTrigger: boolean;
+  headline: string;
+  finalLetter: string[];
+  closingWish: string;
+  signature: string;
+  climaxMedia: MemoryMediaAsset;
+}
+
+export interface KimNganTreeConfig {
+  id: string;
+  locale: 'vi-VN';
+  persona: {
+    name: 'Phan Kim Ngân';
+    shortName: 'Kim Ngân';
+    handle: '@pkngn.25';
+    eventDate: '24/12';
+    occasionTitle: string;
+    treeTagline: string;
+    heroAvatar: MemoryMediaAsset;
+  };
+  theme: {
+    skyBackground: string;
+    pineColor: string;
+    snowFlockedColor: string;
+    crimsonBowColor: string;
+    warmGoldColor: string;
+    blushPinkColor: string;
+    snowEnabled: boolean;
+    fairyLightsCount: number;
+  };
+  audio: {
+    bgmSrc: string | null;
+    bgmTitle: string;
+    sfxEnabled: boolean;
+    defaultMuted: boolean;
+  };
+  cards: HangingCardItem[];
+  climax: StarClimaxConfig;
+  sharing: {
+    allowCopyLink: boolean;
+    noindex: boolean;
+  };
+}
+```
+
+---
+
+## 3. Dữ liệu JSON chuẩn cho Phan Kim Ngân (`@pkngn.25` — 24/12)
+
+Cấu hình hoàn chỉnh với **Hero Avatar Badge**, **6 tấm thiệp treo** và **Ngôi sao đỉnh cây Star Climax** map chính xác 8 ảnh đã chọn:
 
 ```json
 {
-  "card": {
-    "id": "birthday-card-001",
-    "locale": "vi-VN",
-    "status": "draft"
-  },
-  "recipient": {
-    "name": "[TÊN NGƯỜI NHẬN]",
-    "displayName": "[TÊN HIỂN THỊ]"
-  },
-  "sender": {
-    "name": "[TÊN NGƯỜI GỬI]",
-    "signature": "[CHỮ KÝ]"
-  },
-  "birthday": {
-    "title": "Chúc mừng sinh nhật",
-    "intro": "Hôm nay là ngày đặc biệt dành cho bạn.",
-    "message": "[LỜI CHÚC SINH NHẬT CHÍNH]"
-  },
-  "assets": {
-    "birthdayHero": {
-      "status": "pending-user-upload",
-      "src": null,
-      "alt": ""
-    },
-    "birthdayDecorations": [],
-    "personalPhotos": [],
-    "christmasAccent": {
-      "status": "optional-pending-user-upload",
-      "src": null,
-      "alt": ""
-    },
-    "senderSignature": {
-      "status": "optional-pending-user-upload",
-      "src": null,
-      "alt": ""
+  "id": "kim-ngan-24-12-tree",
+  "locale": "vi-VN",
+  "persona": {
+    "name": "Phan Kim Ngân",
+    "shortName": "Kim Ngân",
+    "handle": "@pkngn.25",
+    "eventDate": "24/12",
+    "occasionTitle": "Happy Birthday Kim Ngân · 24/12",
+    "treeTagline": "Cây thông phủ tuyết nhỏ mang theo những lời chúc sinh nhật dịu dàng nhất dành riêng cho Kim Ngân.",
+    "heroAvatar": {
+      "status": "pending-intake",
+      "src": "/assets/kim-ngan-2412/hero-avatar.jpg",
+      "sourceFilename": "846087071_18197988874389933_3042435843782001203_n.jpg",
+      "alt": "Chân dung dịu dàng của Phan Kim Ngân (@pkngn.25)",
+      "caption": "Phan Kim Ngân · 24/12",
+      "aspectRatio": "1:1"
     }
   },
-  "personalNote": {
-    "message": "[LỜI NHẮN RIÊNG - CÓ THỂ ĐỂ TRỐNG]",
-    "memories": [
-      {
-        "src": "[ASSET_PATH]",
-        "alt": "[MÔ TẢ ẢNH]",
-        "caption": "[CHÚ THÍCH]"
-      }
-    ],
-    "voiceMessage": null
-  },
-  "christmas": {
-    "enabled": true,
-    "message": "Chúc bạn một mùa Giáng sinh ấm áp, an lành và nhiều niềm vui."
-  },
   "theme": {
-    "concept": "birthday-editorial",
-    "palette": "warm-birthday",
-    "texture": "subtle-paper"
+    "skyBackground": "#0f172a",
+    "pineColor": "#1e4d3b",
+    "snowFlockedColor": "#f8fafc",
+    "crimsonBowColor": "#be123c",
+    "warmGoldColor": "#f3d078",
+    "blushPinkColor": "#fbcfe8",
+    "snowEnabled": true,
+    "fairyLightsCount": 48
   },
-  "effects": {
-    "openingReveal": true,
-    "confetti": true,
-    "snowfall": false,
-    "backgroundMusic": false,
-    "reducedMotion": false
+  "audio": {
+    "bgmSrc": "/assets/audio/winter-musicbox-warm.mp3",
+    "bgmTitle": "Giai điệu Sinh nhật 24/12",
+    "sfxEnabled": true,
+    "defaultMuted": false
+  },
+  "cards": [
+    {
+      "id": "card-01-blush-golden-glow",
+      "order": 1,
+      "category": "birthday-wish",
+      "ornamentStyle": "envelope",
+      "position3D": [0.95, 1.35, 1.15],
+      "rotationY": 0.65,
+      "accentColor": "#be123c",
+      "badgeLabel": "01 · Sinh Nhật 24/12",
+      "title": "Chúc mừng sinh nhật Kim Ngân!",
+      "intro": "Ngày 24/12 luôn rạng rỡ hơn vì có Kim Ngân.",
+      "message": "Chúc Kim Ngân bước sang tuổi mới thật nhiều sức khỏe, bình an và luôn tỏa sáng dịu dàng theo cách riêng của mình. Mong mọi điều ngọt ngào nhất sẽ luôn tìm đến bên Ngân.",
+      "signature": "Gửi Kim Ngân với thật nhiều thương mến",
+      "media": {
+        "status": "pending-intake",
+        "src": "/assets/kim-ngan-2412/card-01-blush-glow.jpg",
+        "sourceFilename": "674566054_18179985448389933_429598707316489471_n.jpg",
+        "alt": "Kim Ngân trong ánh đèn vàng ấm áp và trang phục hồng phấn",
+        "caption": "Blush & Golden Glow — Rạng rỡ ngày sinh nhật",
+        "aspectRatio": "4:5"
+      },
+      "microInteraction": "confetti"
+    },
+    {
+      "id": "card-02-warm-cafe",
+      "order": 2,
+      "category": "mini-note",
+      "ornamentStyle": "polaroid",
+      "position3D": [-1.05, 1.65, 0.95],
+      "rotationY": -0.78,
+      "accentColor": "#f3d078",
+      "badgeLabel": "02 · Góc Nhỏ Ấm Áp",
+      "title": "Những buổi chiều thật yên",
+      "intro": "Giữa nhịp sống vội, mong Ngân luôn giữ được khoảng trời bình yên cho riêng mình.",
+      "message": "Chúc Kim Ngân luôn có những buổi chiều thảnh thơi bên tách trà ấm, ánh nắng dịu và những câu chuyện nhỏ khiến lòng mình nhẹ bẫng.",
+      "signature": "Dành cho những ngày thật chill của Ngân",
+      "media": {
+        "status": "pending-intake",
+        "src": "/assets/kim-ngan-2412/card-02-warm-cafe.jpg",
+        "sourceFilename": "858088663_18199329370389933_5798875791374018547_n.jpg",
+        "alt": "Kim Ngân ngồi bên khung cửa sổ quán café ấm áp",
+        "caption": "Warm Café Afternoon — Dịu dàng và an nhiên",
+        "aspectRatio": "4:5"
+      },
+      "microInteraction": "sparkle"
+    },
+    {
+      "id": "card-03-sunlit-wreath",
+      "order": 3,
+      "category": "christmas-eve",
+      "ornamentStyle": "bauble-card",
+      "position3D": [1.25, 2.05, -0.45],
+      "rotationY": 1.85,
+      "accentColor": "#be123c",
+      "badgeLabel": "03 · Nắng Ấm 24/12",
+      "title": "Sinh nhật trùng đêm Giáng sinh",
+      "intro": "Một sự trùng hợp thật dễ thương của tháng 12.",
+      "message": "Ngoài trời có thể se lạnh, nhưng nụ cười của Kim Ngân luôn mang lại cảm giác ấm áp như nắng sớm mùa đông. Chúc Ngân một đêm 24/12 thật trọn vẹn niềm vui.",
+      "signature": "Từ một góc nắng 24/12",
+      "media": {
+        "status": "pending-intake",
+        "src": "/assets/kim-ngan-2412/card-03-sunlit-wreath.jpg",
+        "sourceFilename": "651724168_18003858983887784_8827701861742599097_n.jpg",
+        "alt": "Kim Ngân mỉm cười dưới nắng đông bên vòng nguyệt quế Giáng sinh",
+        "caption": "Sunlit 24/12 Wreath — Nụ cười mùa đông",
+        "aspectRatio": "4:5"
+      },
+      "microInteraction": "snow-burst"
+    },
+    {
+      "id": "card-04-grand-winter-eve",
+      "order": 4,
+      "category": "memory-photo",
+      "ornamentStyle": "polaroid",
+      "position3D": [-1.15, 2.25, -0.65],
+      "rotationY": -2.15,
+      "accentColor": "#fbcfe8",
+      "badgeLabel": "04 · Đêm Đông Lộng Lẫy",
+      "title": "Nhân vật chính của đêm 24/12",
+      "intro": "Hôm nay là ngày dành riêng cho Kim Ngân.",
+      "message": "Dù ở bất kỳ đâu, mong Ngân luôn tự tin, kiêu hãnh và được yêu thương hết mực như nhân vật chính trong câu chuyện đẹp nhất của riêng mình.",
+      "signature": "Chúc mừng ngày đặc biệt của Ngân",
+      "media": {
+        "status": "pending-intake",
+        "src": "/assets/kim-ngan-2412/card-04-winter-eve.jpg",
+        "sourceFilename": "656227909_18095880305074441_9094351197113051020_n.jpg",
+        "alt": "Kim Ngân trong chiếc đầm đen cổ điển bên cây thông phủ tuyết",
+        "caption": "Grand Winter Eve — Thanh lịch và tỏa sáng",
+        "aspectRatio": "4:5"
+      },
+      "microInteraction": "sparkle"
+    },
+    {
+      "id": "card-05-pastel-blooms",
+      "order": 5,
+      "category": "secret-wish",
+      "ornamentStyle": "gift-tag",
+      "position3D": [0.15, 2.65, -1.05],
+      "rotationY": 3.05,
+      "accentColor": "#f472b6",
+      "badgeLabel": "05 · Hoa & Tuổi Mới",
+      "title": "Những mùa hoa rực rỡ phía trước",
+      "intro": "Gửi tặng Ngân thật nhiều sắc hoa tươi tắn cho tuổi mới.",
+      "message": "Chúc Kim Ngân một năm mới công việc hanh thông, tâm hồn luôn tươi trẻ như những đóa hoa pastel, đi đến đâu cũng gặp người tử tế và chuyện lành.",
+      "signature": "Mong mọi điều tốt đẹp nhất đến với Ngân",
+      "media": {
+        "status": "pending-intake",
+        "src": "/assets/kim-ngan-2412/card-05-pastel-blooms.jpg",
+        "sourceFilename": "663276148_18188415862371079_5496716240964746835_n.jpg",
+        "alt": "Kim Ngân mặc áo dài hồng phấn bên xe hoa rực rỡ",
+        "caption": "Pastel Blooms & Heritage — Dịu dàng sắc xuân",
+        "aspectRatio": "4:5"
+      },
+      "microInteraction": "heart-pop"
+    },
+    {
+      "id": "card-06-floral-dreamscape",
+      "order": 6,
+      "category": "mini-note",
+      "ornamentStyle": "star-tag",
+      "position3D": [-0.25, 2.85, 0.85],
+      "rotationY": -0.25,
+      "accentColor": "#f3d078",
+      "badgeLabel": "06 · Mảnh Ghép Cuối",
+      "title": "Trước khi thắp sáng ngôi sao...",
+      "intro": "Cảm ơn Kim Ngân đã mở từng tấm thiệp nhỏ trên cây thông này.",
+      "message": "Mỗi khoảnh khắc của Ngân đều rất đáng quý. Hãy chạm vào Ngôi sao vàng trên đỉnh cây để mở lời chúc sinh nhật đặc biệt nhất đêm 24/12 nhé!",
+      "signature": "Hẹn Ngân ở đỉnh cây thông",
+      "media": {
+        "status": "pending-intake",
+        "src": "/assets/kim-ngan-2412/card-06-floral-dreamscape.jpg",
+        "sourceFilename": "651892772_18096182504512713_4868898724784786529_n.jpg",
+        "alt": "Kim Ngân giữa không gian hoa khô và hoa hồng pastel thơ mộng",
+        "caption": "Floral Dreamscape — Chất thơ của Kim Ngân",
+        "aspectRatio": "4:5"
+      },
+      "microInteraction": "heart-pop"
+    }
+  ],
+  "climax": {
+    "starTitle": "Ngôi sao Sinh nhật 24/12 của Kim Ngân",
+    "recommendedCardsBeforeClimax": 3,
+    "allowDirectTrigger": true,
+    "headline": "Chúc mừng sinh nhật Phan Kim Ngân — Đêm 24/12 rực rỡ nhất!",
+    "finalLetter": [
+      "Kim Ngân thân mến,",
+      "Ngày 24/12 là ngày thật đặc biệt — không chỉ vì ánh đèn Giáng sinh ấm áp khắp phố, mà trước hết vì đây là ngày sinh nhật của Kim Ngân.",
+      "Chúc Ngân bước sang tuổi mới luôn giữ được nét dịu dàng, an nhiên và trái tim ấm áp. Mong rằng mọi ước mơ của Ngân dưới ánh sao 24/12 đêm nay đều sẽ nhẹ nhàng nở hoa."
+    ],
+    "closingWish": "Happy Birthday Phan Kim Ngân · 24/12!",
+    "signature": "Với tất cả sự trân trọng và yêu mến",
+    "climaxMedia": {
+      "status": "pending-intake",
+      "src": "/assets/kim-ngan-2412/star-climax-wish-tree.jpg",
+      "sourceFilename": "655065231_18112300498707432_2309257905924735571_n.jpg",
+      "alt": "Kim Ngân đứng trước cây thông Noel phủ tuyết gắn nơ nhung đỏ rực rỡ",
+      "caption": "Under the 24/12 Wish Tree — Khoảnh khắc ước nguyện sinh nhật",
+      "aspectRatio": "4:5"
+    }
   },
   "sharing": {
-    "enabled": true,
-    "allowIndexing": false
+    "allowCopyLink": true,
+    "noindex": true
   }
 }
 ```
 
-Các chuỗi trong ngoặc vuông là placeholder. Không để nguyên chúng trong bản phát hành.
+---
 
-## 4. Suggested content length (guidance, not hard validation)
+## 4. Quy tắc kiểm tra dữ liệu (Validation Rules)
 
-- Hero intro: 1 câu ngắn.
-- Birthday message: khoảng 2–5 câu, tùy mối quan hệ và ý người gửi.
-- Personal note: 1–4 câu hoặc một caption ngắn.
-- Christmas closing: 1–2 câu.
-- Ảnh: ưu tiên 1 ảnh nổi bật; tối đa 3 ảnh trong MVP.
-
-Không cắt nội dung người gửi một cách im lặng. Nếu nội dung dài, hiển thị hợp lý hoặc đưa cảnh báo trong preview.
-
-## 5. Validation rules
-
-- `recipient.name` không rỗng trước publish.
-- `sender.name` hoặc `sender.signature` phải có một giá trị hiển thị.
-- `birthday.message` không rỗng trước publish.
-- `christmas.message` phải có nếu `christmas.enabled = true`.
-- Asset có `status=provided` hoặc tương đương phải có path hợp lệ, load được và đã được duyệt.
-- Asset có `status=pending-user-upload` không được render thành broken image hoặc xuất hiện trong bản public; dùng fallback/ẩn theo quy tắc.
-- Không hiển thị control voice nếu `voiceMessage` null.
-- Không render empty gallery khi memories rỗng.
-- `status=draft` không được hiểu là published.
-
-## 6. Deferred image assets
-
-Các key trong `assets` là slot tham chiếu, không phải file đã có sẵn. Agent phải map chúng vào data model thực tế của base. Khi người dùng bổ sung ảnh, cập nhật `src`, `status`, `alt` và các metadata cần thiết; không hard-code đường dẫn ảnh trong component. Danh mục và thông số file nằm tại `docs/12_IMAGE_ASSET_INTAKE.md`.
-
-## 7. Copy review
-
-Người gửi phải duyệt lời chúc cuối. Agent không được tự thay đổi ý nghĩa, mức thân mật hoặc đại từ xưng hô dựa trên giả định.
+1. **Số lượng thiệp & ảnh:** Cố định **6 tấm thiệp treo** + **1 Hero Avatar** + **1 Star Climax Memory** (tổng 8 ảnh từ `pkn_files`) để đảm bảo cân đối trên cây thông 3D và trải nghiệm mobile.
+2. **Khoảng cách tọa độ 3D (`position3D`):** Khoảng cách Euclid giữa hai `position3D` bất kỳ phải `>= 0.75` đơn vị để các `HitProxySphere` không chồng lấn khi chạm trên màn hình nhỏ.
+3. **Tính toàn vẹn tiếng Việt:** Toàn bộ chuỗi hiển thị phải giữ đúng dấu tiếng Việt và lưu ở chuẩn `UTF-8 with BOM`.
+4. **Xử lý Media fallback:** Nếu `media.src` chưa được copy vào `public/assets/kim-ngan-2412/` hoặc tải lỗi 404 tại runtime, UI hiển thị khung giấy thủ công + typography tinh tế thay cho thẻ `<img>` lỗi.
+5. **Birthday-First Lock:** `persona.name` cố định là `"Phan Kim Ngân"`, `persona.handle` là `"@pkngn.25"`, `persona.eventDate` là `"24/12"`.
