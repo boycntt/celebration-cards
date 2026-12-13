@@ -1,64 +1,89 @@
-# 11 — Asset Handoff Specification
+﻿# 11 — Asset Handoff Specification (Phan Kim Ngân • 24/12)
 
-## 1. Handoff decision
+Tài liệu này quy định danh sách bàn giao toàn bộ tài nguyên (3D, texture, thiệp, sticker, 8 ảnh chính thức từ `@pkngn.25` và âm thanh) cho trải nghiệm **Sinh nhật 24/12 của Phan Kim Ngân** trên sân khấu **Cây thông Noel 3D phủ tuyết + Bộ thiệp treo trên cây**.
 
-**Đối tượng nhận card là nữ. Người dùng sẽ bổ sung ảnh cá nhân chính thức sau.** Trong giai đoạn build, Agent được phép dùng ảnh mẫu/demo phù hợp (có quyền sử dụng rõ ràng) hoặc minh họa nhân vật nữ hư cấu để hoàn thiện thiết kế. Mọi ảnh mẫu phải được đánh dấu SAMPLE/DEMO, tách khỏi ảnh cá nhân và có thể thay thế qua manifest mà không sửa component.
+Xem thêm `docs/12_IMAGE_ASSET_INTAKE.md` để biết mapping chi tiết từng file ảnh từ `c:\Users\CNTT-TUANNT3\Downloads\pkn_files\`, thông số tối ưu và nhịp cảm xúc.
 
-Đọc thêm `docs/12_IMAGE_ASSET_INTAKE.md` để biết từng slot, định dạng và yêu cầu file.
+---
 
-## 2. Image slots
+## 1. Nguyên tắc bàn giao & Phạm vi nhân vật
 
-| Asset key | Vai trò | Mức độ | Người cung cấp | Trạng thái ban đầu |
+- **Nhân vật duy nhất**: **Phan Kim Ngân (`@pkngn.25`, Sinh nhật 24/12)**.
+- **Birthday-First**: Mọi asset đều phục vụ thông điệp chúc mừng sinh nhật Kim Ngân 24/12; cây thông phủ tuyết (snow-flocked pine), nơ nhung đỏ crimson và đèn dây vàng champagne là sân khấu lễ hội ấm áp.
+- **Trạng thái ảnh thực tế**: 8 ảnh chân dung & kỷ niệm của Kim Ngân đã được tuyển chọn từ `c:\Users\CNTT-TUANNT3\Downloads\pkn_files\` (`RECEIVED` ở nguồn tải, chờ tối ưu & đưa vào thư mục dự án `public/assets/kim-ngan-2412/photos/`). Trong lúc chờ copy/convert vào repo, manifest có thể dùng fallback/sample tách biệt, tuyệt đối không hard-code đường dẫn tuyệt đối `C:\Users\...` vào code web.
+
+---
+
+## 2. Checklist bàn giao Asset (Asset Handoff Checklist)
+
+### Nhóm A — 3D Snow-Flocked Tree, Velvet Bows & Ribbons
+| Asset Key | Mô tả & Vai trò cho Kim Ngân 24/12 | Định dạng / Spec khuyến nghị | Ưu tiên | Trạng thái |
 |---|---|---|---|---|
-| `birthdayHero` | Hình/illustration chủ đạo cho Birthday hero | Rất nên có; dùng sample trước, thay bằng ảnh chính thức sau | Agent dùng sample; người dùng cung cấp bản cuối | `SAMPLE_IN_USE` / `PENDING_USER_UPLOAD` |
-| `birthdayDecorations` | Cake/candle/balloon/flower/ribbon/confetti | Tùy chọn; có thể dựng bằng CSS/SVG theo base | Người dùng nếu muốn ảnh riêng | `OPTIONAL_PENDING` |
-| `personalPhotos` | 1–3 ảnh cá nhân/kỷ niệm | Tùy chọn; có thể sample demo, ảnh chính thức chỉ dùng khi người dùng gửi và duyệt | Agent sample; người dùng ảnh chính thức | `SAMPLE_IN_USE` / `OPTIONAL_PENDING` |
-| `christmasAccent` | Nhánh thông/đèn/ngôi sao nhỏ | Tùy chọn, giữ Noel là phụ | Người dùng nếu muốn asset riêng | `OPTIONAL_PENDING` |
-| `senderSignature` | Chữ ký dạng ảnh trong suốt | Tùy chọn | Người dùng | `OPTIONAL_PENDING` |
-| `paperTexture` | Texture nền giấy nhẹ | Không bắt buộc; ưu tiên CSS nếu không có file | Có thể CSS hoặc file người dùng | `CSS_FALLBACK` |
-| `sharePreview` | Ảnh preview chia sẻ | Tạo từ composition cuối nếu base hỗ trợ | Agent tạo từ card đã duyệt, không bịa ảnh cá nhân | `GENERATE_AFTER_ASSETS` |
+| `tree3D` | Cây thông Noel 3D phủ tuyết trắng mịn trên đầu cành (`snow-flocked pine`) | `.glb` (Draco, <= 1.5MB) hoặc procedural Three.js/R3F mesh | Bắt buộc | `PROCEDURAL_OR_GLB` |
+| `treeStarTopper` | Ngôi sao vàng champagne 3D trên đỉnh cây (emissive glow cho climax 24/12) | `.glb` hoặc procedural 3D star | Bắt buộc | `PROCEDURAL_OR_GLB` |
+| `crimsonVelvetBows3D` | Bộ nơ nhung đỏ crimson đặc trưng gắn trên tán cây phủ tuyết | `.glb` hoặc procedural ribbon mesh (<= 300KB) | Cao | `PROCEDURAL_OR_GLB` |
+| `ornaments3D` | Quả châu vàng champagne/ngọc trai, bánh sinh nhật 24/12 mini, hộp quà kem-hồng đào | `.glb` tối ưu (<= 400KB) hoặc procedural meshes | Cao | `PROCEDURAL` |
+| `cardHangerRibbon` | Dây ruy-băng mảnh / kẹp gỗ nhỏ móc 6 tấm thiệp lên cành cây | Procedural mesh + texture | Cao | `PROCEDURAL` |
 
-## 3. Rules before user upload
+### Nhóm B — Snow, Starlight & Environment Textures
+| Asset Key | Mô tả & Vai trò | Định dạng / Spec khuyến nghị | Ưu tiên | Trạng thái |
+|---|---|---|---|---|
+| `snowParticleSprite` | Sprite bông tuyết mềm rơi chậm quanh cây | PNG/WebP alpha (64×64 hoặc 128×128px) | Cao | `PROCEDURAL_OR_SPRITE` |
+| `starlightGlowSprite` | Sprite ánh sao / bokeh đèn dây vàng champagne (additive glow) | PNG/WebP radial glow (128×128px) | Cao | `PROCEDURAL_OR_SPRITE` |
+| `groundSnowTex` | Nền tuyết mịn dưới gốc cây & hộp quà sinh nhật | WebP (512×512px) hoặc gradient shader | Tùy chọn | `SHADER_FALLBACK` |
 
-- Không dùng ảnh hotlink hoặc ảnh có quyền sử dụng không rõ ràng. Có thể tìm ảnh mẫu từ nguồn có license phù hợp nếu project cho phép, hoặc dùng illustration hư cấu.
-- Không dùng stock/AI image không rõ license; không dùng ảnh người thật làm ảnh cá nhân/kỷ niệm của người nhận. Ảnh mẫu hợp lệ chỉ dùng để demo và phải được đánh dấu rõ.
-- Không lấy ảnh bất kỳ từ repo cũ làm ảnh của người nhận nếu chưa xác minh nguồn và mục đích.
-- Không đánh dấu ảnh mẫu là ảnh cá nhân đã nhận/đã duyệt; không tạo dữ liệu giả về danh tính hoặc kỷ niệm.
-- Dùng CSS shape, vector tự viết phù hợp license của project, typography hoặc nền màu để giữ layout đẹp khi chưa có ảnh.
-- Placeholder có nhãn chỉ được hiển thị ở môi trường dev/preview; trong published mode phải ẩn, dùng fallback không giả làm ảnh thật hoặc chặn publish nếu asset được xác định là bắt buộc.
+### Nhóm C — Hanging Card Templates & Tactile Paper-Craft
+| Asset Key | Mô tả & Vai trò | Định dạng / Spec khuyến nghị | Ưu tiên | Trạng thái |
+|---|---|---|---|---|
+| `cardPaperTexture` | Texture vân giấy mỹ thuật màu kem ấm (`#FAF5EC`) cho mặt thiệp | WebP/PNG nhẹ (512×512px) hoặc CSS noise fallback | Nên có | `CSS_FALLBACK` |
+| `cardFrameTemplates` | Khung thiệp Polaroid / thư tay bo mềm có dấu `24/12 • Phan Kim Ngân` | SVG/CSS component | Bắt buộc | `COMPONENT_READY` |
+| `waxSealStamp` | Con dấu sáp màu đỏ berry / vàng champagne đóng góc thiệp (`24/12` hoặc `KN`) | SVG/PNG nền trong suốt (256×256px) | Tùy chọn | `SVG_FALLBACK` |
 
-## 4. Asset lifecycle
+### Nhóm D — 8 Ảnh Chính Thức của Phan Kim Ngân (`@pkngn.25`) & Cute Stickers
+| Asset Key | Vai trò trên Cây thông 24/12 | File nguồn đã chọn (`pkn_files/`) | Định dạng Delivery | Trạng thái |
+|---|---|---|---|---|
+| `kimNganHeroAvatar` | **Hero / Birthday Avatar Badge** (lời chào Sinh nhật 24/12) | `846087071_18197988874389933_3042435843782001203_n.jpg` | WebP (512×512px) | `RECEIVED_SOURCE` |
+| `card01Photo` | **Card 1 — Blush & Golden Glow** (thiệp mở màn Birthday-first) | `674566054_18179985448389933_429598707316489471_n.jpg` | WebP Modal + 512px 3D Tex | `RECEIVED_SOURCE` |
+| `card02Photo` | **Card 2 — Warm Café Afternoon** (góc café ấm áp) | `858088663_18199329370389933_5798875791374018547_n.jpg` | WebP Modal + 512px 3D Tex | `RECEIVED_SOURCE` |
+| `card03Photo` | **Card 3 — Sunlit 24/12 Wreath** (nắng mùa đông & vòng nguyệt quế) | `651724168_18003858983887784_8827701861742599097_n.jpg` | WebP Modal + 512px 3D Tex | `RECEIVED_SOURCE` |
+| `card04Photo` | **Card 4 — Grand Winter Eve** (đầm đen thanh lịch bên cây thông tuyết) | `656227909_18095880305074441_9094351197113051020_n.jpg` | WebP Modal + 512px 3D Tex | `RECEIVED_SOURCE` |
+| `card05Photo` | **Card 5 — Pastel Blooms & Heritage** (áo dài hồng pastel & xe hoa) | `663276148_18188415862371079_5496716240964746835_n.jpg` | WebP Modal + 512px 3D Tex | `RECEIVED_SOURCE` |
+| `card06Photo` | **Card 6 — Floral Dreamscape** (vườn hoa khô & hồng pastel lãng mạn) | `651892772_18096182504512713_4868898724784786529_n.jpg` | WebP Modal + 512px 3D Tex | `RECEIVED_SOURCE` |
+| `climaxStarPhoto` | **Star Climax — Under the 24/12 Wish Tree** (cao trào ngôi sao đỉnh cây) | `655065231_18112300498707432_2309257905924735571_n.jpg` | WebP (1200–1400px) | `RECEIVED_SOURCE` |
+| `kawaiiStickers` | Sticker tinh tế: bánh sinh nhật 24/12, nơ đỏ, hướng dương, hồng pastel, tách café | SVG/PNG nền trong suốt (512×512px) | SVG/PNG | `SVG_OR_SAMPLE` |
+| `senderSignature` | Chữ ký tay người gửi tặng Kim Ngân (tùy chọn) | PNG/SVG nền trong suốt | PNG/SVG | `OPTIONAL_PENDING` |
 
-`PENDING_USER_UPLOAD` → `RECEIVED` → `REVIEWED` → `INTEGRATED` → `OPTIMIZED` → `QA_PASSED`
+### Nhóm E — Warm Music & SFX (Âm thanh cảm xúc)
+| Asset Key | Mô tả & Vai trò | Định dạng / Spec khuyến nghị | Ưu tiên | Trạng thái |
+|---|---|---|---|---|
+| `bgmCozy2412` | Nhạc nền dịu dàng (music box / acoustic piano ấm áp), loop mượt | MP3/OGG/WebM (<= 1.5MB, 128kbps) | Cao | `PENDING_AUDIO` |
+| `sfxCardTap` | Tiếng chuông pha lê / lấp lánh nhẹ khi chạm thiệp trên cây | MP3/OGG (<= 80KB) | Nên có | `OPTIONAL_AUDIO` |
+| `sfxCardOpen` | Tiếng mở giấy / lật thiệp êm ái | MP3/OGG (<= 80KB) | Nên có | `OPTIONAL_AUDIO` |
+| `sfxStarClimax` | Tiếng chùm sao vang nhẹ khi thắp sáng ngôi sao 24/12 | MP3/OGG (<= 150KB) | Cao | `OPTIONAL_AUDIO` |
 
-Agent phải cập nhật inventory theo lifecycle. Không chuyển trạng thái nếu chưa kiểm tra file thực tế.
+*Lưu ý*: Tôn trọng autoplay policy — chỉ phát nhạc sau tương tác đầu tiên của Kim Ngân và luôn có nút bật/tắt loa dễ thấy.
 
-## 5. File handling
+### Nhóm F — Share Preview
+| Asset Key | Mô tả & Vai trò | Định dạng / Spec khuyến nghị | Ưu tiên | Trạng thái |
+|---|---|---|---|---|
+| `sharePreview` | Ảnh thumbnail OG khi gửi link chúc mừng sinh nhật Kim Ngân | PNG/JPEG/WebP (1200×630px) | Nên có | `GENERATE_AFTER_ASSETS` |
 
-- Trước tiên kiểm tra asset conventions/folder có sẵn trong repo; không tự áp đặt folder mới.
-- Nếu không có convention, đề xuất folder riêng cho card trong implementation plan, ví dụ `public/assets/cards/<card-id>/` hoặc cấu trúc tương đương phù hợp stack. Đây chỉ là ví dụ, không phải đường dẫn bắt buộc.
-- Giữ bản gốc tách biệt với bản tối ưu.
-- Không đổi tên hoặc xóa file gốc người dùng cung cấp nếu không có lý do và mapping rõ ràng.
-- Tối ưu kích thước/định dạng theo pipeline có sẵn; không thay đổi nội dung ảnh.
-- Mọi ảnh thông tin phải có alt text; ảnh trang trí phải có alt rỗng/ẩn với screen reader theo framework.
-- Kiểm tra crop/focal point, đặc biệt ở mobile.
-- Không expose dữ liệu ảnh riêng tư qua URL công khai nếu card được thiết kế private.
+---
 
-## 6. Final handoff
+## 3. Vòng đời Asset & Quy trình đưa ảnh vào Repo
 
-Khi người dùng bổ sung ảnh, Agent phải:
-1. Xác định file nào map với asset key nào; không tự suy diễn nếu tên file không rõ.
-2. Kiểm tra định dạng, độ phân giải, tỷ lệ, nội dung và lỗi file.
-3. Xác nhận ảnh được dùng đúng mục đích; không suy diễn danh tính hoặc quan hệ.
-4. Tạo phiên bản delivery tối ưu nếu cần và giữ source gốc.
-5. Cập nhật config/manifest và alt text.
-6. Kiểm tra lại mọi viewport, lazy loading, CORS/export nếu có.
-7. Cập nhật trạng thái từ `ASSETS_PENDING` sang `VISUAL_READY` chỉ khi tất cả asset cần thiết đã qua QA.
+Vòng đời: `RECEIVED_SOURCE` → `REVIEWED` → `INTEGRATED` → `OPTIMIZED` → `QA_PASSED`
 
-## 7. Do not ship
+1. **Sao chép & Đổi tên chuẩn**: Copy 8 file từ `c:\Users\CNTT-TUANNT3\Downloads\pkn_files\` vào `public/assets/kim-ngan-2412/photos/` theo tên chuẩn ở `12_IMAGE_ASSET_INTAKE.md` (giữ nguyên file gốc ở nguồn).
+2. **Tạo bản tối ưu 2 lớp**: Xuất bản WebP sắc nét cho Modal (`deliveryPath`) và bản 512px nhẹ cho bề mặt thiệp 3D (`texturePath`).
+3. **Accessibility**: Gắn `alt` text tiếng Việt ấm áp, mô tả đúng từng khoảnh khắc của Kim Ngân; chi tiết trang trí đặt `alt=""`.
+4. **Nghiệm thu**: Chỉ chuyển trạng thái tổng sang `VISUAL_READY` khi cả 8 ảnh hiển thị đúng khung, đúng focal point trên mobile/desktop và không tụt FPS.
 
-- Broken image URLs.
-- Placeholder text như `[UPLOAD IMAGE]` trong bản public.
-- Khung ảnh trống.
-- Ảnh mẫu bị trình bày như ảnh kỷ niệm thật.
-- File nguồn không rõ license hoặc người dùng chưa duyệt.
+---
+
+## 4. Danh sách chặn phát hành (Do Not Ship)
+
+- Hard-code đường dẫn máy cá nhân (`C:\Users\CNTT-TUANNT3\Downloads\...`) trong code hoặc JSON public.
+- Broken image URL, khung ảnh trống hoặc chữ placeholder thô trên bản public.
+- Crop mất mặt hoặc đỉnh đầu Kim Ngân do dây ruy-băng/kẹp gỗ che phía trên thiệp.
+- Asset 3D/texture quá nặng khiến FPS trên điện thoại bị giật.

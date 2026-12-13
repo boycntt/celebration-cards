@@ -1,134 +1,152 @@
-# 05 — Technical Implementation Specification
+﻿# 05 — Technical Implementation Specification (3D Christmas Tree & Hanging Cards)
 
-## 1. Non-negotiable implementation rule
+## 1. Nguyên tắc nền tảng & Công nghệ mục tiêu
 
 **Audit before architecture. Reuse before replacement.**
 
-Tài liệu này không giả định React/Vue/Angular, Next/Vite, backend, database hoặc hosting. Agent phải nhận diện công nghệ từ repository và tuân thủ conventions đang có.
+Dựa trên cấu trúc repository `celebration_cards` hiện tại (**React 19 + TypeScript 5.7 + Vite 6 + Tailwind CSS 4 + Lucide React + Canvas Confetti + Express 5**), kiến trúc kỹ thuật cho trải nghiệm **Sinh nhật Phan Kim Ngân (`@pkngn.25` — 24/12)** trên sân khấu **Cây thông Noel 3D phủ tuyết & Bộ thiệp treo** được thiết kế như sau:
 
-## 2. Required base audit
+- **3D WebGL Engine:** Sử dụng **`three` (Three.js)** kết hợp `OrbitControls` để render sân khấu cây thông Noel 3D, ánh sáng, hạt tuyết và các tấm thiệp treo.
+  - *Lưu ý kỹ thuật React 19:* Nếu dùng `@react-three/fiber`, cần kiểm tra tương thích peer-dependency với React 19 (hoặc dùng `three` trực tiếp thông qua một `ThreeSceneController` bọc trong `useRef` + `useEffect` để kiểm soát 100% lifecycle, disposal và không bị vướng xung đột phiên bản React).
+- **Card Reader & HUD Overlay:** Dùng **React + Tailwind CSS** (kèm CSS 3D transitions / paper-craft styling) để render nội dung chữ tiếng Việt có dấu sắc nét, ảnh kỷ niệm, nút điều khiển âm thanh và modal đọc thiệp.
+- **Fallback 2D/CSS3D:** Nếu thiết bị không hỗ trợ WebGL (`!window.WebGLRenderingContext` hoặc context lost), render component `FallbackTree2D` giữ nguyên bố cục cây thông, danh sách thiệp và cao trào Ngôi sao.
 
-Trước khi sửa code, Agent phải:
-1. Xác định framework, runtime, package manager, build tool và entry points.
-2. Xác định luồng tạo card hiện tại: input/config → data/model → renderer → preview/share/export.
-3. Xác định component, theme/token, asset pipeline, routing và persistence đang dùng.
-4. Kiểm tra scripts, tests, lint, typecheck, build và cách chạy local.
-5. Đọc README, agent instructions, coding conventions và cấu hình môi trường.
-6. Kiểm tra `git status`; không ghi đè hoặc xóa thay đổi chưa commit của người dùng.
-7. Chạy baseline checks nếu có thể và ghi lại lỗi có sẵn trước khi sửa.
-8. Xác định nơi phù hợp nhất để tích hợp Birthday-first card.
+---
 
-**Deliverable:** `BASE_AUDIT.md` gồm stack đã xác minh, sơ đồ luồng hiện tại, file cần tái sử dụng, rủi ro, checks baseline và kế hoạch chỉnh sửa.
+## 2. Kiến trúc Scene 3D (Scene Graph & Hierarchy)
 
-## 3. Logical architecture
+Toàn bộ không gian 3D được tổ chức gọn gàng thành 4 nhóm chính:
 
-Tách trách nhiệm ở mức phù hợp với base; không tạo abstraction dư thừa.
+```text
+Scene (Warm Midnight / Cozy Winter Fog)
+├── LightingRig
+│   ├── AmbientLight (warm soft ivory/blush, intensity ~0.65)
+│   ├── DirectionalLight (warm champagne-gold key light + soft shadows)
+│   ├── RimLight (soft blush-lavender rim từ phía sau để tách khối tán thông phủ tuyết)
+│   └── TreeCorePointLight (1-2 PointLight vàng ấm ở tâm cây & đỉnh sao)
+├── ChristmasTreeGroup
+│   ├── TrunkMesh & SnowBase (đế tuyết tròn phát sáng dịu)
+│   ├── SnowFlockedFoliageTiers (4-5 tầng tán thông xanh trầm phủ tuyết trắng mềm mại)
+│   ├── CrimsonVelvetBows (các nơ nhung đỏ crimson điểm xuyết trên tán cây)
+│   ├── FairyLightsInstanced (InstancedMesh các bóng đèn vàng champagne quấn xoắn ốc)
+│   └── StarTopperGroup (Ngôi sao 3D trên đỉnh + Halo Sprite phát sáng)
+├── HangingCardsGroup
+│   └── OrnamentCardNode[0..5] (6 tấm thiệp kỷ niệm của Phan Kim Ngân 24/12)
+│       ├── RibbonMesh (dây ruy-băng nhung đỏ/vàng gắn vào cành)
+│       ├── CardVisualMesh (phong bì kem-hồng / polaroid / tag ngôi sao / quả châu thiệp)
+│       ├── GlowRing / UnreadIndicator (viền phát sáng nhẹ khi chưa mở)
+│       └── HitProxySphere (Sphere vô hình bán kính lớn hơn để dễ chạm trên mobile)
+└── AtmosphereParticles
+    ├── SnowPoints (THREE.Points ~150-280 hạt tuyết rơi chậm)
+    └── StarlightDust (hạt bụi sao vàng champagne lơ lửng quanh cây)
+```
 
-- **Card Configuration:** dữ liệu card và feature flags.
-- **Content Model:** birthday message, personal note, Christmas closing.
-- **Theme/Presentation:** màu, typography, spacing, decoration.
-- **Story/State Controller:** thứ tự scene và replay state.
-- **Asset Handling:** ảnh, audio và fallback.
-- **Interaction/Motion:** reveal, flip, candle/confetti nếu được chọn.
-- **Share/Metadata:** URL và preview metadata nếu base có hỗ trợ.
+> **Quy tắc hiệu năng ánh sáng:** Tuyệt đối **không** tạo `PointLight` cho từng bóng đèn fairy light (sẽ gây quá tải shader trên mobile). Thay vào đó dùng `InstancedMesh` với `MeshStandardMaterial` có `emissive` nhấp nháy theo hàm sin trong animation loop.
 
-Nếu base hiện tại đã có các phần tương đương, mở rộng chúng thay vì tạo module trùng lặp.
+---
 
-## 4. Suggested component responsibilities
+## 3. Chuyển động Camera & State Machine khi mở thiệp
 
-Tên dưới đây là gợi ý logic, không bắt buộc phải đặt đúng tên:
+Hệ thống điều khiển góc nhìn (`CameraRig`) hoạt động theo state machine 5 trạng thái rõ ràng, tránh xung đột giữa thao tác tay người dùng và animation tự động:
 
-- `BirthdayCardPage` or existing card route: composition root.
-- `BirthdayHero`: tiêu đề, tên người nhận, visual chính và CTA.
-- `BirthdayMessage`: lời chúc sinh nhật.
-- `PersonalMoment`: note/gallery/voice optional.
-- `ChristmasAccent`: decoration và closing wish phụ.
-- `CardControls`: replay, share, sound/motion control.
-- `CardErrorFallback`: lỗi asset/loading.
+1. **`IDLE_ORBIT`**:
+   - `OrbitControls` bật (`enableDamping = true`, `dampingFactor = 0.06`).
+   - Giới hạn góc đứng `minPolarAngle = 0.35 rad`, `maxPolarAngle = Math.PI / 2 - 0.05` (không cho camera chui xuống dưới sàn).
+   - Giới hạn khoảng cách `minDistance = 4.5`, `maxDistance = 11.5`.
+   - Khi người dùng không chạm trong `3.5s`, bật `autoRotate = true` ở tốc độ rất chậm (`autoRotateSpeed = 0.45`).
+2. **`FOCUSING_CARD`**:
+   - Khóa tạm `OrbitControls` để tránh giật hình.
+   - Lưu lại `savedCameraPos` và `savedTarget` hiện tại.
+   - Tính toán điểm đích `focusPos` nằm dọc theo vector pháp tuyến phía trước tấm thiệp được chọn (cách thiệp ~`2.2` đơn vị).
+   - Nội suy mượt (`THREE.MathUtils.damp` / cubic-out) cả `camera.position` và `controls.target` trong `~650ms` (hoặc `0ms` nếu `reducedMotion = true`).
+3. **`CARD_OPEN`**:
+   - Kích hoạt React overlay `CardReaderModal` hiển thị thiệp giấy của Kim Ngân với animation bung phong bì / lật thiệp.
+   - Nền 3D phía sau giữ nguyên góc focus hoặc làm mờ nhẹ (`backdrop-blur-[2px]`) để giữ cảm giác đang đứng ngay trước cành thông.
+4. **`RETURNING`**:
+   - Khi đóng thiệp, nội suy camera quay lại `savedCameraPos` và `savedTarget`, sau đó mở khóa `OrbitControls` về lại `IDLE_ORBIT`.
+5. **`STAR_CLIMAX`**:
+   - Khi Kim Ngân bấm Ngôi sao đỉnh cây: camera lướt lên ngắm đỉnh sao, tăng cường độ sáng `StarTopperGroup`, kích hoạt `canvas-confetti` / burst hạt vàng 3D, và mở `StarClimaxModal` chứa bức thư cuối 24/12.
 
-Không tạo component chỉ để bọc một element nếu không có lợi ích tái sử dụng hoặc phân tách trách nhiệm.
+---
 
-## 5. State model
+## 4. Hiệu ứng hạt, Vật liệu & Micro-interactions
 
-State tối thiểu có thể gồm:
-- `currentScene` hoặc `isOpened`.
-- `isRevealing` (nếu transition bất đồng bộ).
-- `isVoicePlaying` (nếu voice được dùng).
-- `motionEnabled`.
+- **Tuyết rơi (`SnowPoints`):** Dùng `BufferGeometry` với texture tròn mờ (radial gradient canvas texture), rơi theo trục Y kèm dao động ngang `Math.sin(time + phase)` để tạo cảm giác tuyết bay bồng bềnh. Tự động giảm mật độ 50% trên mobile và tắt hẳn khi bật `reducedMotion`.
+- **Thiệp treo đung đưa:** Mỗi `OrnamentCardNode` dao động nhẹ quanh trục Z/X với `phase` khác nhau (`rotation.z = Math.sin(t * 1.2 + phase) * 0.04`) tạo cảm giác cây thông đang sống động.
+- **Tương tác đọc thiệp:** Khi mở thiệp, hỗ trợ micro-interaction nhẹ trong DOM (hạt tim/sao bay lên, lật mặt sau xem ảnh kỷ niệm, hoặc hiệu ứng tem bưu chính `24/12 - KIM NGÂN`).
 
-Tránh lưu state trùng lặp có thể suy ra từ cấu hình. Chống double-click và xử lý unmount khi animation/audio đang chạy.
+---
 
-## 6. Asset requirements and deferred image handoff
+## 5. Hệ thống Âm thanh (Audio / BGM & SFX)
 
-- Người dùng sẽ bổ sung ảnh cá nhân chính thức sau. Trong lúc phát triển, Agent có thể dùng ảnh mẫu/demo có license rõ ràng hoặc minh họa nữ hư cấu; tham chiếu `docs/11_ASSET_HANDOFF.md` và `docs/12_IMAGE_ASSET_INTAKE.md`.
-- Trước khi nhận ảnh cá nhân, Agent có thể tích hợp ảnh mẫu có quyền sử dụng hoặc minh họa nhân vật nữ hư cấu. Tách sample assets khỏi user assets, khai báo `sourceType: sample`, `replaceable: true` trong manifest; không hotlink và không dùng ảnh không rõ quyền. Giữ CSS/typography fallback.
-- Tạo `ASSET_INVENTORY.md` liệt kê asset key, vị trí component, filename dự kiến, trạng thái `PENDING_USER_UPLOAD`, yêu cầu tỷ lệ/kích thước, alt text dự kiến và bước QA.
-- Ưu tiên asset local theo pipeline hiện có. Không quyết định folder mới trước khi audit conventions; nếu repo không có convention, đề xuất một folder card-specific và ghi trong implementation plan.
-- Dùng đúng định dạng/kích thước theo pipeline hiện có. Giữ bản gốc; không ghi đè file nguồn bằng bản optimize.
-- Hero image không lazy-load nếu làm chậm nội dung chính; ảnh phụ có thể lazy-load.
-- Có fallback cho 404, unsupported format và decode error.
-- Không nhúng file audio/video lớn nếu không cần.
-- Không để asset trang trí chặn thao tác hoặc che chữ.
-- Không phát hành placeholder có nhãn hoặc broken image trong bản published. Nếu asset tùy chọn chưa có, ẩn vùng đó hoặc dùng fallback CSS; nếu asset cần cho creative direction cuối còn thiếu, đánh dấu `ASSETS_PENDING`.
+Tạo module `AudioController` quản lý độc lập:
+- **Unlock Policy:** Chỉ khởi tạo/phát `AudioContext` và `<audio>` sau thao tác chạm đầu tiên của người dùng (ví dụ nút *"Thắp sáng cây thông 24/12"* ở màn hình chào hoặc nút Loa trên HUD).
+- **Kênh âm thanh:**
+  - `bgm`: Nhạc nền Giáng sinh/hộp nhạc lặp vô tận (`loop = true`, âm lượng dịu `0.25 - 0.35`, fade-in `1.2s`).
+  - `sfx`: Các âm thanh ngắn nhẹ (`hoverChime`, `cardOpen`, `cardClose`, `starClimax`).
+- **Lifecycle:** Lắng nghe `document.visibilitychange` để tự động pause nhạc khi người dùng ẩn tab/khóa màn hình điện thoại và resume khi quay lại (nếu trước đó đang bật).
 
-## 7. Performance and reliability
+---
 
-- Không thêm thư viện animation/3D lớn nếu CSS/Web Animations hiện có đáp ứng được.
-- Không tạo particle vô hạn hoặc loop tốn CPU trên mobile.
-- Tối ưu kích thước ảnh và font.
-- Hạn chế layout shift khi tải font/ảnh.
-- Chạy đo/kiểm tra bằng công cụ sẵn có trong project; ghi lại kết quả thực tế, không bịa score.
-- Xử lý lỗi tải asset độc lập: một ảnh lỗi không làm toàn card lỗi.
+## 6. Ngân sách hiệu năng (Performance Budgets)
 
-## 8. Accessibility
+| Chỉ số | Mục tiêu Desktop | Mục tiêu Mobile |
+|---|---|---|
+| Frame Rate | **60 FPS** ổn định | **≥ 30 FPS** ổn định |
+| Device Pixel Ratio (`dpr`) | Tối đa `2.0` (`Math.min(dpr, 2)`) | Tối đa `1.75` hoặc `2.0` |
+| Tổng số Draw Calls | ≤ 60 draw calls | ≤ 45 draw calls |
+| Tổng số Triangles | ≤ 80,000 tris | ≤ 50,000 tris |
+| Dung lượng tải ban đầu (JS + 3D + Font) | ≤ 3.5 MB | ≤ 3.0 MB |
+| Dung lượng ảnh kỷ niệm trên thiệp | Lazy-load khi mở thiệp (≤ 400 KB/ảnh, WebP/JPEG) | Lazy-load khi mở thiệp |
 
-- CTA phải là button/link semantic phù hợp, không dùng div click giả button.
-- Hỗ trợ keyboard focus và thao tác cơ bản bằng bàn phím.
-- Có focus style rõ.
-- Màu chữ/nền đủ tương phản.
-- Có alt text cho ảnh nội dung.
-- Tôn trọng reduced motion.
-- Audio do người dùng chủ động phát.
-- Không truyền đạt thông tin chỉ bằng màu hoặc chuyển động.
+- **Quản lý bộ nhớ WebGL:** Khi component unmount, bắt buộc duyệt qua scene để gọi `.dispose()` cho mọi `BufferGeometry`, `Material` và `Texture`, đồng thời hủy `requestAnimationFrame` để tránh rò rỉ bộ nhớ.
 
-## 9. Responsive test matrix
+---
 
-Ít nhất kiểm tra:
-- 320 × 568.
-- 360 × 800.
-- 390 × 844.
-- 414 × 896.
-- Tablet portrait nếu base hỗ trợ.
-- Desktop khoảng 1366 × 768 và 1440 × 900.
+## 7. Công thái học Mobile & Khả năng truy cập (Touch & A11y)
 
-Đây là viewport test, không phải cam kết danh sách thiết bị người nhận.
+- **Chống chạm nhầm khi xoay cây:**
+  - Ghi nhận tọa độ `pointerdown (x0, y0)`.
+  - Tại `pointerup (x1, y1)`, chỉ kích hoạt raycast mở thiệp nếu khoảng cách di chuyển `hypot(x1 - x0, y1 - y0) < 8px`.
+  - Gắn `touch-action: none` trên `<canvas>` để trình duyệt không cuộn trang khi đang xoay cây thông.
+- **Vùng chạm rộng:** Mỗi tấm thiệp có `HitProxySphere` vô hình lớn hơn 1.4x–1.6x kích thước thật của thiệp để ngón tay trên màn hình nhỏ dễ bấm trúng.
+- **Hỗ trợ bàn phím & Screen Reader:**
+  - Nút **"Mở danh sách thiệp"** trên HUD mở ra khay chọn nhanh tất cả các thiệp của Kim Ngân (dùng được bằng `Tab` / `Enter` / `Esc`).
+  - Mọi nút điều khiển (Reset góc nhìn, Âm thanh, Giảm hiệu ứng, Danh sách thiệp) đều là `<button>` semantic có `aria-label` tiếng Việt rõ ràng.
 
-## 10. Share and privacy implementation
+---
 
-- Xác minh cơ chế route/hosting hiện tại trước khi thêm share URL.
-- Nếu dùng Open Graph, ảnh preview phải truy cập được từ crawler theo điều kiện hosting; test thực tế.
-- Nếu card có nội dung riêng tư, dùng access control/token thực sự theo khả năng backend hiện tại.
-- Không coi slug khó đoán hoặc `noindex` là biện pháp bảo mật đầy đủ.
-- Không đưa email, số điện thoại hoặc dữ liệu nhạy cảm vào URL.
+## 8. Cấu trúc Module đề xuất
 
-## 11. Engineering constraints
+```text
+src/
+├── features/
+│   └── kim-ngan-tree/
+│       ├── data/
+│       │   └── kimNgan2412.ts          # Dữ liệu cấu hình theo schema ở 06
+│       ├── three/
+│       │   ├── TreeSceneCanvas.tsx     # Canvas wrapper + lifecycle + WebGL fallback
+│       │   ├── buildChristmasTree.ts   # Dựng cây thông, fairy lights, ngôi sao
+│       │   ├── buildHangingCards.ts    # Dựng các ornament thiệp + hit proxies
+│       │   ├── createSnowSystem.ts     # Hệ thống hạt tuyết & bụi sao
+│       │   └── CameraRig.ts            # State machine orbit & focus transition
+│       ├── audio/
+│       │   └── useTreeAudio.ts         # Quản lý BGM + SFX + mute/visibility
+│       ├── components/
+│       │   ├── WelcomeOverlay.tsx      # Màn chào Sinh nhật 24/12 + Hero Avatar Badge Phan Kim Ngân
+│       │   ├── TreeHUD.tsx             # Birthday-first header, bộ đếm 6 thiệp, nút Loa, Motion, Reset, Drawer
+│       │   ├── CardReaderModal.tsx     # Thiệp giấy thủ công khi mở một ornament
+│       │   ├── CardDrawer.tsx          # Danh sách thiệp hỗ trợ A11y & chọn nhanh
+│       │   ├── StarClimaxModal.tsx     # Cao trào Ngôi sao đỉnh cây & thư cuối 24/12
+│       │   └── FallbackTree2D.tsx      # Giao diện 2D an toàn khi không có WebGL
+│       └── KimNganTreePage.tsx         # Composition root
+```
 
-- Không thay framework hoặc package manager.
-- Không xóa test hoặc hạ rule lint để làm build xanh.
-- Không commit secret/API key.
-- Không thêm dependency mới nếu không có lý do kỹ thuật cụ thể.
-- Không thay đổi file ngoài scope nếu không có lý do được ghi lại.
-- Giữ nguyên encoding và nội dung Unicode/Vietnamese hiện có.
-- Tuân thủ quy trình format/lint của repo.
+---
 
-## 12. Implementation report
+## 9. Ma trận kiểm thử Responsive & Trình duyệt
 
-Sau khi hoàn thành, ghi:
-- File được tạo/sửa.
-- Mục đích từng thay đổi.
-- Cách chạy.
-- Test/build đã chạy và kết quả thực tế.
-- Known issues.
-- Nội dung cần người gửi thay: tên, ảnh, lời nhắn, chữ ký.
-- Danh sách asset ảnh còn pending, đường dẫn/slot dự kiến và trạng thái `ASSETS_PENDING` nếu người dùng chưa bổ sung file.
-- Những việc chưa làm và lý do.
+Kiểm thử tối thiểu trên các viewport và điều kiện sau:
+- **Mobile dọc:** `320 × 568`, `375 × 667`, `390 × 844`, `414 × 896` (kiểm tra safe-area, không che cây, thao tác xoay mượt).
+- **Tablet & Desktop:** `768 × 1024`, `1366 × 768`, `1440 × 900`.
+- **Kiểm tra trạng thái đặc biệt:** `prefers-reduced-motion: reduce`, WebGL disabled fallback, ảnh ở trạng thái `pending-user-upload` hoặc lỗi 404.

@@ -1,6 +1,18 @@
 {
   "cards": [
     {
+      "accessSlug": "pkn2412",
+      "status": "active",
+      "validFrom": "2026-12-01T00:00:00+07:00",
+      "validTo": "2099-12-31T23:59:59+07:00",
+      "meta": {
+        "title": "Happy Birthday Phan Kim Ngân · 24/12",
+        "description": "Cây thông phủ tuyết 3D mang theo những lời chúc sinh nhật 24/12 dịu dàng nhất dành riêng cho Phan Kim Ngân (@pkngn.25).",
+        "ogImage": "/assets/kim-ngan-2412/photos/kn-climax-star-wish-tree.webp",
+        "themeColor": "#0f172a"
+      }
+    },
+    {
       "accessSlug": "vvntx2011",
       "status": "active",
       "validFrom": "2026-11-15T00:00:00+07:00",

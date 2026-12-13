@@ -1,103 +1,89 @@
-# 01 — Product Requirements Document (PRD)
+﻿# 01 — Product Requirements Document (PRD)
 
-## 1. Product summary
+## 1. Product Summary & Vision
 
-Xây dựng một **personalized interactive digital greeting card** dành cho một người nhận, nhân dịp sinh nhật trùng mùa Giáng sinh hoặc được người gửi muốn kết hợp hai chủ đề.
+Xây dựng một trải nghiệm thiệp sinh nhật tương tác 3D độc bản mang tên **Chúc Mừng Sinh Nhật Phan Kim Ngân (24/12) — Cây Thông Ký Ức & Bộ Thiệp Treo**.
 
-Định vị sản phẩm: **Birthday-first digital card with a subtle Christmas accent**.
+- **Priority #1 — Birthday-First Positioning:** Đây trước hết là **món quà chúc mừng sinh nhật ngày 24/12 dành riêng cho Phan Kim Ngân**. **Cây thông Noel 3D phủ tuyết (*snow-flocked pine*) điểm nơ nhung đỏ (*crimson velvet bows*) và đèn vàng ấm** cùng **bộ thiệp treo trên cây** đóng vai trò là sân khấu kỷ niệm ấm áp, lung linh cho ngày sinh nhật trùng đêm Giáng sinh của cô.
+- **Core Concept:** Kim Ngân xoay và phóng to/thu nhỏ cây thông Noel 3D, chạm vào **6 tấm thiệp treo phát sáng** để mở ra những lời chúc sinh nhật dịu dàng, 6 khoảnh khắc ảnh thật của chính cô và các tương tác nhỏ dễ thương, trước khi thắp sáng **Ngôi Sao Đỉnh Cây** cho điều ước sinh nhật 24/12.
+- **Target Persona:** Duy nhất một nhân vật — **Phan Kim Ngân (`@pkngn.25`)**, sinh nhật **24/12**.
+- **Emotional Goal:** *"Dễ thương chạm tới cảm xúc"* — phản ánh đúng khí chất *nàng thơ* nhẹ nhàng, thanh lịch, ấm áp và lãng mạn tinh tế của Kim Ngân.
 
-Đây là một trải nghiệm chúc mừng sinh nhật có cá nhân hóa. Noel chỉ bổ sung bầu không khí và một lời chúc phụ; không phải chủ đề ngang hàng.
+---
 
-## 2. Product objective
+## 2. Target Persona (Single-Character Scope: Phan Kim Ngân — 24/12)
 
-Người nhận mở card và hiểu ngay rằng đây là món quà chúc mừng sinh nhật được làm riêng cho họ. Sau phần sinh nhật, họ có thể khám phá một thông điệp/kỷ niệm cá nhân và nhận thêm lời chúc Giáng sinh ngắn ở phần kết.
+Toàn bộ sản phẩm được thiết kế riêng cho **Phan Kim Ngân (`@pkngn.25`)**, không hỗ trợ đa người nhận, không tạo thiệp SaaS hay đổi theme đại trà:
 
-Thành công khi:
-- Sinh nhật là điểm nhìn và thông điệp đầu tiên.
-- Người nhận hiểu cách mở/khám phá card mà không cần hướng dẫn dài.
-- Card có tối thiểu một dấu ấn cá nhân ngoài tên người nhận.
-- Noel hiện diện hài hòa, không lấn át sinh nhật.
-- Card dùng tốt trên điện thoại, có thể chia sẻ bằng đường dẫn nếu base hỗ trợ.
-- Nội dung cá nhân không bị bịa hoặc tự động suy diễn.
-- Các vị trí hình ảnh được chuẩn bị ngay trong code/config; người dùng sẽ bổ sung file ảnh thật ở bước sau.
-- Trước khi có ảnh, card vẫn chạy và kiểm thử được bằng fallback trung tính; trạng thái hoàn thiện hình ảnh phải được đánh dấu `ASSETS_PENDING`.
+- **Tên hiển thị:** **Phan Kim Ngân** (`@pkngn.25`)
+- **Dịp đặc biệt:** **24/12** — Sinh nhật Kim Ngân trong không khí đêm Giáng sinh.
+- **Cá tính & Thẩm mỹ ("Nàng thơ" hiện đại):**
+  - Dịu dàng, điềm đạm, thanh lịch và lãng mạn tinh tế; nụ cười hiền và ánh nhìn sâu lắng.
+  - Yêu thích những quán café ấm cúng, hoa tươi (hướng dương, hoa hồng pastel, hoa khô), di sản Việt Nam (áo dài hồng pastel) và không khí mùa đông tháng 12 bên cây thông phủ tuyết & nơ nhung đỏ.
+  - Bảng màu gắn liền với phong cách của cô: **kem/ngà ấm, hồng phấn (*blush pink*), vàng champagne, đen cổ điển**, kết hợp **xanh thông phủ tuyết & đỏ nhung (*crimson velvet*)** của sân khấu 24/12.
 
-## 3. Target users and roles
+---
 
-### Creator / Sender
-Người tạo, chỉnh sửa và gửi card. Họ cung cấp tên, lời chúc, ảnh/kỷ niệm nếu có, chữ ký và lựa chọn phong cách.
+## 3. Product Objectives
 
-### Recipient
-Một người nhận duy nhất. Họ chủ yếu mở card từ điện thoại thông qua đường dẫn được gửi qua ứng dụng nhắn tin hoặc trình duyệt.
+1. **Sinh nhật Kim Ngân là tâm điểm đầu tiên:** Ngay từ màn hình chào mừng, badge chân dung và tiêu đề phải khẳng định rõ *"Chúc Mừng Sinh Nhật Kim Ngân • 24/12"*.
+2. **Sân khấu Cây thông Noel 3D đồng điệu với ảnh thật:** Cây thông 3D được tạo hình phủ tuyết nhẹ (*snow-flocked*), thắt nơ nhung đỏ (*crimson velvet bows*) và đèn vàng ấm — gợi nhắc trực tiếp khoảnh khắc thật của Kim Ngân bên cây thông mùa đông.
+3. **Hành trình 6 tấm thiệp treo + 1 khoảnh khắc Ngôi Sao Đỉnh Cây:** Mỗi tấm thiệp gắn với một bức ảnh thật của Kim Ngân (tổng cộng 8 ảnh chọn lọc: 1 Hero Avatar + 6 Hanging Cards + 1 Star Climax Memory), tạo mạch cảm xúc từ rạng rỡ, ấm áp đến cao trào ước nguyện sinh nhật.
+4. **Khám phá tự nhiên trên mobile & desktop:** Xoay cây 360°, chạm thiệp mượt mà, nút hỗ trợ mở thiệp tiếp theo cho người dùng di động/bàn phím.
+5. **Sẵn sàng vận hành với tài nguyên thật & fallback an toàn:** Tách dữ liệu nội dung của Kim Ngân khỏi component UI; nếu ảnh thật đang trong quá trình nạp vào thư mục tối ưu, hiển thị fallback thanh lịch không bao giờ vỡ layout.
 
-## 4. Product hierarchy — bắt buộc
+---
 
-| Thành phần | Vai trò | Mức ưu tiên |
+## 4. Product Hierarchy
+
+| Thành phần | Vai trò trong trải nghiệm | Mức ưu tiên |
 |---|---|---:|
-| Birthday title/name | Hero chính | P0 |
-| Birthday message / cake / candle motif | Nội dung chính | P0 |
-| Personal note / memory | Tạo dấu ấn riêng | P0 |
-| Christmas accents | Không khí phụ | P1 |
-| Christmas closing wish | Lời chúc phụ ở phần kết | P1 |
-| Music / advanced 3D / MP4 export | Tính năng tăng cường | P2 |
+| **Birthday Hero & Avatar Kim Ngân 24/12** | Định danh ngay từ đầu: Sinh nhật Phan Kim Ngân 24/12 | P0 |
+| **Cây thông Noel 3D phủ tuyết & nơ nhung đỏ** | Sân khấu 3D ấm áp: xoay/zoom mượt, đèn fairy lights, tuyết rơi nhẹ | P0 |
+| **6 tấm thiệp treo trên cây (Hanging Cards)** | Điểm chạm chính: phát sáng dịu, camera focus, mở thiệp giấy kèm 6 ảnh Kim Ngân | P0 |
+| **Cao trào Ngôi Sao Đỉnh Cây (Star Climax)** | Mở khóa điều ước sinh nhật 24/12 + ảnh kỷ niệm *Under the 24/12 Wish Tree* | P0 |
+| **Micro-interactions & Âm thanh dịu nhẹ** | Lật Polaroid, bung hoa/sao nhỏ, thổi nến ước nguyện, hộp nhạc tắt/mở được | P1 |
+| **Replay & Chia sẻ / Lưu khoảnh khắc** | Xem lại hành trình từ đầu hoặc chia sẻ đường dẫn | P2 |
 
-Quy tắc trình bày: trong lần nhìn đầu tiên, người nhận phải thấy `Happy Birthday`/`Chúc mừng sinh nhật` và tên người nhận trước khi nhận ra yếu tố Noel. Không đặt `Merry Christmas` làm hero chính. Không yêu cầu người nhận đi qua một chương Noel riêng biệt dài ngang phần sinh nhật.
+---
 
 ## 5. Scope
 
-### MVP — bắt buộc
-- Một card hoàn chỉnh dựa trên base hiện có.
-- Một concept visual nhất quán, ưu tiên sinh nhật.
-- Cover/hero sinh nhật.
-- Nội dung sinh nhật có thể chỉnh sửa.
-- Một phần thông điệp cá nhân; hỗ trợ ảnh nếu base có cơ chế asset.
-- Christmas accents tinh tế và một lời chúc phụ ở phần kết.
-- Một hoặc hai tương tác có ý nghĩa, không phức tạp.
-- Responsive mobile và desktop.
-- Trạng thái loading, lỗi asset và fallback.
-- Cấu hình tách khỏi component giao diện.
-- QA và báo cáo bàn giao.
+### MVP — Bắt buộc
+- Màn hình chào mừng **Birthday-first** với avatar badge của Phan Kim Ngân và lời mời bước vào cây thông 24/12.
+- Cảnh **Cây thông Noel 3D phủ tuyết** với nơ nhung đỏ, đèn vàng ấm, tuyết rơi nhẹ và khả năng xoay 360° / zoom mượt.
+- **6 tấm thiệp treo trên cây** phân bố hài hòa quanh cây, có trạng thái chưa mở (phát sáng mời gọi) và đã mở (ánh sáng ấm ổn định).
+- **Camera glide & focus** mượt mà khi chạm từng thiệp, mở thiệp giấy thủ công hiển thị lời chúc sinh nhật tiếng Việt giàu chất thơ và ảnh thật của Kim Ngân.
+- **Cao trào Ngôi Sao Đỉnh Cây:** Mở khóa khi hoàn tất khám phá, hiện **Tấm Thiệp Sinh Nhật Cuối Cùng** với ảnh *Under the 24/12 Wish Tree*, tương tác ước nguyện 24/12 và chữ ký người gửi.
+- Nút bật/tắt nhạc nền (không autoplay ép buộc), hỗ trợ `prefers-reduced-motion`, nút **Thiệp tiếp theo** hỗ trợ tiếp cận.
+- Cấu hình dữ liệu Kim Ngân 24/12 tách biệt khỏi component 3D/UI.
 
-### Should-have
-- Gallery 1–3 ảnh/kỷ niệm.
-- Mở phong bì hoặc mở quà.
-- Voice message do người gửi chủ động cung cấp.
-- Open Graph preview cho đường dẫn chia sẻ, nếu kiến trúc hiện tại hỗ trợ.
-- Nút replay và share.
+### Should-Have
+- Lật mặt sau Polaroid trên thiệp kỷ niệm để đọc dòng ghi chú viết tay ngắn.
+- Mở niêm phong/hộp quà nhỏ kèm hiệu ứng cánh hoa/sao rơi dịu nhẹ.
+- Nút **Xem lại (Replay)** để Kim Ngân ngắm lại hành trình thắp sao bất cứ lúc nào.
 
-### Out of scope — không tự ý thêm
-- Xây dựng một card generator/SaaS mới.
-- Hệ thống tài khoản, thanh toán, dashboard quản trị hoặc CMS mới.
-- Mini-game, điểm thưởng, level, leaderboard.
-- 3D/WebGL trên toàn bộ trang.
-- Tự động tạo chân dung người nhận bằng AI.
-- AI tự suy đoán mối quan hệ, tuổi, lịch sử hoặc cảm xúc.
-- Xuất MP4 nếu base không có pipeline phù hợp và không cần thiết cho mục tiêu MVP.
+### Out of Scope — Không tự ý thêm
+- Hệ thống tạo thiệp cho nhiều người dùng, đăng nhập, thanh toán, CMS.
+- Bộ chọn đổi nhân vật hoặc đổi theme khác ngoài **Phan Kim Ngân (`@pkngn.25`) 24/12**.
+- Mini-game tính điểm, bảng xếp hạng.
+- Tự ý bịa đặt tuổi tác hoặc sự kiện riêng tư không có trong dữ liệu được cung cấp.
 
-## 6. Experience principles
+---
 
-1. **Birthday-first:** Sinh nhật xuất hiện trước, lớn hơn và rõ hơn.
-2. **Personal over decorative:** Một lời nhắn thật quan trọng hơn hiệu ứng phức tạp.
-3. **Short and discoverable:** Card có nhịp điệu rõ, không bắt người nhận click quá nhiều.
-4. **Mobile-first:** Ưu tiên người nhận mở qua điện thoại.
-5. **Progressive enhancement:** Không có audio/animation vẫn phải đọc và trải nghiệm được nội dung.
-6. **Respect privacy:** Không công khai ảnh hoặc nội dung cá nhân ngoài phạm vi cần thiết.
-7. **Sample-first assets:** Đối tượng nhận card là nữ. Agent được phép dùng ảnh mẫu/ảnh demo phù hợp để hoàn thiện layout và trải nghiệm trước; phải đánh dấu rõ là SAMPLE/DEMO, có thể thay thế độc lập. Người dùng sẽ bổ sung ảnh chính thức sau. Không được trình bày ảnh mẫu như ảnh thật hoặc kỷ niệm thật của người nhận.
-8. **Two-stage completion:** Phân biệt hoàn thành kỹ thuật với hoàn thành hình ảnh. Chỉ xác nhận visual release sau khi ảnh cần thiết đã được bổ sung và QA.
+## 6. Experience Principles
 
-## 7. Success criteria
+1. **Birthday-First, Christmas-Staged:** Sinh nhật 24/12 của Kim Ngân luôn là thông điệp chính; cây thông Noel 3D là không gian tổ chức bữa tiệc ánh sáng ấm áp cho ngày sinh nhật đó.
+2. **Nàng Thơ & Tinh Tế:** Ngôn từ, màu sắc và chuyển động phải nhẹ nhàng, có gu, tránh phô trương hay sến gắt.
+3. **Trực quan & Dễ chạm:** Xoay cây, chạm thiệp, thắp sao — mượt mà ngay trên màn hình điện thoại bằng một ngón tay.
+4. **Progressive Enhancement:** Tôn trọng `prefers-reduced-motion` và thiết bị cấu hình vừa phải; nội dung chúc mừng luôn đọc được rõ ràng.
+5. **Asset Integrity:** Dùng đúng 8 ảnh tuyển chọn của Phan Kim Ngân theo manifest; có fallback thanh lịch trong lúc chờ đồng bộ asset, không để broken image.
 
-- Birthday hero được nhận diện ngay trong màn hình đầu tiên.
-- Không có màn hình/khối Noel nào lấn át nội dung sinh nhật.
-- Nội dung cá nhân có thể thay đổi mà không sửa layout/component.
-- Toàn bộ luồng chính hoàn thành được bằng touch và bàn phím.
-- Không có lỗi nghiêm trọng, lỗi console hoặc tài nguyên bắt buộc bị thiếu.
-- Các chức năng base hiện tại không bị hỏng.
+---
 
-## 8. Product decisions
+## 7. Success Criteria
 
-- Ngôn ngữ nội dung mặc định: tiếng Việt; cho phép nội dung tiếng Anh nếu cấu hình yêu cầu.
-- Không tự thêm tuổi nếu người gửi không cung cấp.
-- Không mặc định quan hệ là người yêu; tone phải cấu hình được.
-- Christmas là accent phụ, không phải một journey độc lập.
-- Dùng một concept chính; không xây bộ chọn nhiều theme trong MVP trừ khi base đã có sẵn.
+- Kim Ngân cảm nhận ngay sự trân trọng dành riêng cho **Sinh nhật 24/12** của mình từ màn hình đầu tiên.
+- Toàn bộ **1 Hero Avatar + 6 Hanging Cards + 1 Star Climax Memory** hiển thị sắc nét, đúng thứ tự cảm xúc, không lỗi font tiếng Việt.
+- Trải nghiệm xoay cây 3D, mở thiệp và thắp sáng Ngôi Sao Đỉnh Cây hoạt động trơn tru trên cả mobile (touch) và desktop (chuột/bàn phím).
+- Không có lỗi console nghiêm trọng hoặc tài nguyên bị thiếu.

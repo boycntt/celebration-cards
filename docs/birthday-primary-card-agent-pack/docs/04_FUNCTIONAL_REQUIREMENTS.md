@@ -1,110 +1,110 @@
-# 04 — Functional Requirements
+﻿# 04 — Functional Requirements (Cây thông Noel 3D & Bộ thiệp Kim Ngân 24/12)
 
-## Priority definition
+## 1. Mục tiêu & Phạm vi sản phẩm
 
-- **P0:** Bắt buộc để hoàn thành MVP.
-- **P1:** Nên có nếu base hiện tại hỗ trợ với chi phí hợp lý.
-- **P2:** Không làm trong MVP nếu phát sinh kiến trúc/backend phức tạp.
+Tài liệu này định nghĩa các yêu cầu chức năng cho trải nghiệm web tương tác **Chúc mừng sinh nhật Phan Kim Ngân (`@pkngn.25` — 24/12)** trên sân khấu **Cây thông Noel 3D phủ tuyết (Snow-flocked 3D Christmas Tree)** kết hợp **Bộ thiệp treo trên cây**.
 
-## FR-01 — Birthday-first rendering (P0)
+- **Ưu tiên số 1 (Birthday-First):** Trọng tâm cảm xúc và nội dung là **Sinh nhật 24/12 của Phan Kim Ngân**. Không khí Giáng sinh (cây thông phủ tuyết, nơ nhung đỏ crimson, ánh đèn fairy lights vàng champagne) đóng vai trò sân khấu ấm áp nâng tầm ngày sinh nhật đặc biệt này.
+- **Chủ thể duy nhất:** Phan Kim Ngân (`@pkngn.25`, 24/12). Không hỗ trợ multi-recipient, không làm trình tạo thiệp đại trà hay form nhập nhiều nhân vật.
+- **Cảm xúc & Thẩm mỹ cốt lõi:** Nhẹ nhàng, tinh tế, lãng mạn kiểu *"nàng thơ"* — bảng màu kem (cream), hồng phấn (blush pink), vàng champagne, đen cổ điển điểm xuyết đỏ nhung crimson và xanh thông phủ tuyết.
+- **Định nghĩa mức độ ưu tiên:**
+  - **P0:** Bắt buộc phải có để hoàn thành trải nghiệm cốt lõi.
+  - **P1:** Nên có để tăng chiều sâu cảm xúc và độ mượt mà.
+  - **P2:** Tùy chọn mở rộng nếu có sẵn asset (ví dụ: voice note).
 
-- Card phải render tiêu đề sinh nhật và tên người nhận ở hero đầu tiên.
-- Christmas không được đứng trước hoặc có cấp độ thị giác cao hơn Birthday.
-- Birthday content phải hiện được dù asset Noel hoặc animation bị lỗi.
-- Nội dung Birthday phải là nguồn nội dung chính của trải nghiệm.
+---
 
-**Acceptance:** kiểm tra ở viewport mobile phổ biến; người xem có thể nhận diện card sinh nhật trước khi scroll.
+## 2. Yêu cầu chức năng chi tiết
 
-## FR-02 — Configurable recipient and sender data (P0)
+### FR-01 — Sân khấu Cây thông Noel 3D phủ tuyết & Hero Sinh nhật (P0)
+- Render một **Cây thông Noel 3D phủ tuyết (snow-flocked pine tree)** ở trung tâm màn hình với tán lá phủ tuyết trắng mịn, **nơ nhung đỏ (crimson velvet bows)**, dây đèn fairy lights vàng champagne tỏa sáng ấm áp, hộp quà/đế cây và hiệu ứng tuyết rơi nhẹ nhàng.
+- **Birthday-First Hero Header:** Hiển thị tiêu đề chào mừng sinh nhật dành riêng cho **Phan Kim Ngân — 24/12** (ví dụ: *"Happy Birthday Kim Ngân · 24/12"*) kèm **Hero Avatar Badge** (ảnh chân dung của Ngân) ở vị trí ưu tiên trên cùng trước khi người dùng mở thiệp Noel.
+- **Fallback bắt buộc:** Nếu thiết bị không hỗ trợ WebGL hoặc mất WebGL context, tự động chuyển sang giao diện 2D/CSS3D tương tác để Kim Ngân vẫn đọc được toàn bộ bộ thiệp mà không bị lỗi trắng trang.
 
-- Tên người nhận, tên người gửi, display name và chữ ký lấy từ cấu hình.
-- Không hard-code dữ liệu riêng của một người rải rác trong component.
-- Nếu trường optional rỗng, ẩn phần tương ứng hoặc dùng fallback được định nghĩa.
+**Acceptance:** Mở trên mobile và desktop đều thấy cây thông 3D nổi bật, ánh sáng ấm áp, không vỡ layout và có fallback an toàn.
 
-## FR-03 — Editable birthday message (P0)
+---
 
-- Có title, intro, main message và optional caption.
-- Nội dung hiển thị đúng dấu tiếng Việt.
-- Không tự thêm tuổi hoặc thông tin cá nhân.
-- Component không chứa logic sinh nội dung giả định.
+### FR-02 — Điều khiển Orbit, Zoom & Chuyển động tự nhiên (P0)
+- Người dùng có thể **xoay 360° (orbit)** quanh cây thông bằng thao tác kéo chuột hoặc vuốt tay trên màn hình cảm ứng, với độ mượt (damping) tự nhiên.
+- Hỗ trợ **phóng to/thu nhỏ (zoom)** trong giới hạn an toàn (không chui xuyên qua thân cây, không kéo quá xa làm mất cây, không xoay xuống dưới mặt sàn).
+- Khi người dùng không thao tác trong vài giây ở trạng thái rảnh, cây thông tự xoay chậm rất nhẹ (idle auto-rotate) để khoe các mặt thiệp đang lấp lánh; chạm vào là dừng xoay tự động ngay.
+- Có nút **Đặt lại góc nhìn (Reset View)** trên HUD để đưa camera về góc chính diện ban đầu.
 
-## FR-04 — Christmas secondary message (P0)
+---
 
-- Có một lời chúc Noel riêng, ngắn.
-- Hiển thị ở closing hoặc chi tiết phụ.
-- Có thể tắt/ẩn nếu cấu hình không có nội dung.
-- Không chiếm hero hay navigation chính.
+### FR-03 — Bộ 6 tấm thiệp & Đồ trang trí treo trên cây (P0)
+- Cây thông mang **6 tấm thiệp/ornament treo** phân bố hài hòa theo hình xoắn ốc quanh các tầng tán lá (không chồng chéo nhau), phản ánh hành trình kỷ niệm và lời chúc sinh nhật 24/12 cho Phan Kim Ngân.
+- Mỗi tấm thiệp treo gồm: dây ruy-băng nhung đỏ/vàng champagne, móc treo, thân thiệp/ornament (phong bì kem-hồng phấn, polaroid kỷ niệm, thẻ ngôi sao, quả châu thiệp) và chuyển động đung đưa rất nhẹ như treo thật trên cành thông.
+- **Trạng thái thị giác rõ ràng:**
+  - Thiệp **chưa mở**: có ánh sáng viền/nhịp thở (glow pulse) dịu dàng để mời gọi chạm vào.
+  - Thiệp **đã mở**: chuyển sang trạng thái đã đọc (hiện dấu tick/tim nhỏ hoặc ánh vàng ổn định) để Kim Ngân dễ theo dõi tiến độ khám phá.
 
-## FR-05 — Personal note (P0)
+---
 
-- Hỗ trợ một đoạn tin nhắn cá nhân.
-- Có thể chứa ảnh hoặc chú thích nếu asset tồn tại.
-- Nếu không có dữ liệu, không hiện khung trống.
+### FR-04 — Chọn thiệp, Chuyển cảnh Camera & Mở thiệp cảm xúc (P0)
+- Khi hover (desktop) hoặc chạm (mobile) vào một tấm thiệp treo:
+  - Thiệp phản hồi nhẹ (scale nhích lên + lấp lánh nhẹ).
+  - Camera tự động **lướt mượt (focus transition)** hướng về phía tấm thiệp đó.
+- Sau khi camera focus (hoặc ngay lập tức nếu bật chế độ giảm chuyển động), **Modal/Panel đọc thiệp** mở ra với hiệu ứng giấy thủ công dễ thương (mở phong bì / lật thiệp / bung ruy-băng):
+  - Hiển thị tiêu đề thiệp, nội dung lời chúc dành cho **Kim Ngân**, ảnh kỷ niệm/minh họa (nếu có) kèm caption và chữ ký người gửi.
+  - Kèm micro-interaction cảm xúc nhẹ (bắn tim, lấp lánh hoặc tuyết bay nhẹ trong khung thiệp).
+  - Có nút **Thiệp tiếp theo / Thiệp trước** hoặc **Đóng để quay lại cây** (camera lướt mượt về lại góc nhìn tổng quan).
 
-## FR-06 — Interactive reveal (P1)
+---
 
-- Có một hành động mở/reveal dễ hiểu.
-- State có thể reset/replay.
-- Có fallback không animation.
-- Không yêu cầu quyền thiết bị không cần thiết.
+### FR-05 — Cá nhân hóa tuyệt đối cho Phan Kim Ngân (`@pkngn.25`, 24/12) (P0)
+- Toàn bộ copy, badge ngày `24/12`, tên hiển thị **Phan Kim Ngân** và lời chúc đều hướng đến trải nghiệm Birthday-first của Ngân với phong cách dịu dàng, thơ mộng (*"nàng thơ"*).
+- Không có bất kỳ UI chọn người nhận, form nhập tên người khác hoặc dữ liệu mẫu của nhân vật khác.
+- Hiển thị đúng 100% tiếng Việt có dấu tự nhiên, ấm áp, không tự bịa thêm tuổi tác hay thông tin cá nhân chưa được cung cấp.
 
-## FR-07 — Memory gallery (P1)
+---
 
-- Hỗ trợ 1–3 ảnh trong MVP nếu base có asset pipeline.
-- Mỗi ảnh có optional caption/alt.
-- Ảnh lỗi có placeholder/fallback.
-- Không giả định ảnh là kỷ niệm thật nếu ảnh chỉ là illustration.
+### FR-06 — Cao trào cảm xúc: Ngôi sao đỉnh cây & Điều bất ngờ cuối (P0)
+- Trên đỉnh cây thông có **Ngôi sao 24/12** tỏa sáng đặc biệt.
+- Hỗ trợ tiến trình khám phá nhẹ nhàng: hiển thị bộ đếm tinh tế trên HUD (ví dụ: `Đã mở 3/6 thiệp`) và gợi ý chạm vào Ngôi sao đỉnh cây khi đã mở đủ số thiệp quy định (hoặc cho phép chạm trực tiếp nếu cấu hình mở khóa tự do).
+- Khi kích hoạt **Cao trào Ngôi sao (Star Climax)**:
+  - Camera ngước nhẹ lên đỉnh cây, ngôi sao bùng sáng ánh vàng ấm áp kèm hiệu ứng pháo hoa sao/tuyết xoáy nhẹ.
+  - Mở ra **Bức thư & Điều ước Sinh nhật cuối 24/12 dành riêng cho Phan Kim Ngân** kèm **ảnh kỷ niệm Star Climax** (khoảnh khắc bên cây thông lớn phủ tuyết & nơ nhung đỏ) — tôn vinh trọn vẹn ngày sinh nhật của Ngân trong đêm Giáng sinh an lành.
+  - Cho phép **Xem lại (Replay Climax)** hoặc quay lại ngắm cây thông rực rỡ.
 
-## FR-08 — Voice message (P2/P1 if supplied)
+---
 
-- Chỉ render nếu có file audio hợp lệ.
-- Chỉ phát khi người nhận chủ động bấm.
-- Có trạng thái loading/error/playing/paused.
-- Không yêu cầu quyền microphone ở phía người nhận.
+### FR-07 — Bộ 8 ảnh kỷ niệm của Phan Kim Ngân (`pkn_files`) (P0)
+- Tích hợp 8 ảnh đã tuyển chọn của **Phan Kim Ngân (`@pkngn.25`)** gồm: 1 Hero Avatar Badge, 6 ảnh trên 6 tấm thiệp treo (`Card 1`..`Card 6`), và 1 ảnh Star Climax Memory theo quy chuẩn của `12_IMAGE_ASSET_INTAKE.md`.
+- Nếu ảnh đang ở trạng thái chờ tối ưu/chép vào `public/assets/` hoặc tải lỗi 404, dùng fallback khung giấy thủ công + typography tinh tế; **tuyệt đối không hiển thị khung ảnh lỗi (broken image)**.
+- Thay thế hoặc cập nhật ảnh chỉ cần sửa đường dẫn trong data schema, không phải sửa logic UI.
 
-## FR-09 — Sound and motion controls (P1)
+---
 
-- Không autoplay audio.
-- Có thể tắt motion/hiệu ứng.
-- Hỗ trợ OS/browser reduced-motion preference.
-- Khi tắt motion, các nội dung/CTA vẫn hoạt động.
+### FR-08 — Âm thanh nền (BGM) & Hiệu ứng âm thanh (SFX) (P1)
+- Nhạc nền hộp nhạc/piano Giáng sinh ấm áp (BGM) và âm thanh phản hồi nhẹ (SFX: chuông gió khi chạm thiệp, tiếng lật giấy khi mở thiệp, tiếng sao lấp lánh khi mở đỉnh cây).
+- **Tuyệt đối không autoplay** trước khi người dùng tương tác. Chỉ phát sau khi Kim Ngân bấm nút mở trải nghiệm hoặc bật nút Loa trên HUD.
+- Có nút **Bật/Tắt âm thanh** luôn dễ chạm trên màn hình; tự động tạm dừng nhạc khi chuyển tab trình duyệt.
 
-## FR-10 — Share (P1, subject to base capabilities)
+---
 
-- Có share URL hoặc copy link.
-- Native share chỉ dùng khi API khả dụng; phải có fallback.
-- Nếu card có trang riêng, metadata tiêu đề/mô tả/thumbnail phải phù hợp.
-- Không cam kết preview đồng nhất trên mọi nền tảng; kiểm thử các kênh được chọn.
+### FR-09 — Kiểm soát chuyển động & Khả năng truy cập (Accessibility) (P0)
+- Tôn trọng tùy chọn `prefers-reduced-motion` của hệ điều hành/trình duyệt và cung cấp nút **Giảm hiệu ứng (Motion Toggle)** trên HUD.
+- Khi tắt motion: dừng tuyết rơi, dừng xoay tự động, chuyển camera/mở thiệp sang fade nhanh tức thì nhưng vẫn giữ nguyên 100% nội dung.
+- Hỗ trợ **Danh sách thiệp dạng Drawer/Menu** (mở bằng nút trên HUD hoặc bàn phím `Tab`/`Enter`/`Esc`) để người dùng dùng bàn phím, trình đọc màn hình, hoặc không muốn xoay cây 3D vẫn đọc được trọn vẹn mọi tấm thiệp và mở Ngôi sao đỉnh cây.
 
-## FR-11 — Privacy (P0 where personal assets/URL are used)
+---
 
-- Không log nội dung cá nhân hoặc URL token vào log công khai.
-- Không expose private asset qua endpoint public có thể đoán được.
-- `noindex` chỉ giảm khả năng index, không thay thế authentication/access control.
-- Nếu base chưa có access control, Agent phải ghi rõ mức bảo vệ thực tế; không tuyên bố card là private tuyệt đối.
+### FR-10 — Công thái học trên Mobile (Touch Ergonomics) (P0)
+- Vùng chạm (hit target) của mỗi tấm thiệp trên cây thông phải đủ rộng (tương đương tối thiểu `44×44px` trên màn hình thông qua hit-sphere vô hình quanh ornament).
+- Phân biệt rõ ràng thao tác **kéo để xoay cây** và **chạm để mở thiệp** (ngưỡng dịch chuyển con trỏ `< 8px` mới tính là tap).
+- UI HUD (tiêu đề, nút loa, bộ đếm thiệp, nút reset góc nhìn) nằm gọn trong vùng `safe-area-inset` của thiết bị tai thỏ/Dynamic Island, không che khuất phần thân cây và các tấm thiệp chính.
 
-## FR-12 — Analytics (Out of scope by default)
+---
 
-- Không thêm analytics/tracking mới trừ khi base đã có và người sở hữu yêu cầu.
-- Không thu thập dữ liệu thiết bị/người nhận không cần thiết.
+### FR-11 — Chia sẻ & Quyền riêng tư (P1)
+- Có nút **Sao chép liên kết / Chia sẻ** (dùng Web Share API nếu trình duyệt hỗ trợ, fallback sang Copy URL kèm toast thông báo dễ thương).
+- Gắn thẻ meta `noindex, nofollow` mặc định để hạn chế công cụ tìm kiếm lập chỉ mục trang thiệp riêng tư của Kim Ngân.
+- Không đưa thông tin nhạy cảm hay nội dung lời chúc lên URL query string hoặc console log công khai.
 
-## FR-13 — Existing base compatibility (P0)
+---
 
-- Bảo toàn luồng tạo card hiện tại.
-- Không xóa component/API/config hiện hữu nếu không có lý do và migration plan.
-- Thay đổi phải theo conventions hiện tại của repo.
-- Chạy lại các test/build checks liên quan sau triển khai.
-
-
-## FR-14 — Deferred user-supplied image assets (P0)
-
-- Chuẩn bị asset slots cho Birthday hero, ảnh cá nhân/kỷ niệm và Christmas accent theo `docs/12_IMAGE_ASSET_INTAKE.md`.
-- Người dùng sẽ cung cấp file ảnh sau; không yêu cầu Agent phải có ảnh thật để bắt đầu xây dựng.
-- Được dùng ảnh mẫu có quyền sử dụng hoặc hình minh họa nhân vật nữ hư cấu để dựng demo. Phải tách riêng, đánh dấu SAMPLE/DEMO và thay thế được qua manifest. Không dùng ảnh mẫu để ám chỉ danh tính người nhận.
-- Tạo `ASSET_INVENTORY.md` và liên kết từng slot với key trong config, component sử dụng, trạng thái và yêu cầu ảnh.
-- Trước khi ảnh được cung cấp, dùng CSS fallback/typography/shape cho runtime; chỉ hiển thị placeholder có nhãn trong dev/preview.
-- Không hiển thị broken image hoặc empty image frame. Không publish placeholder.
-- Khi ảnh được bổ sung, có thể thay file qua asset mapping/config mà không phải sửa lại cấu trúc card.
-- Báo cáo phải phân biệt `TECHNICALLY_COMPLETE` và `VISUAL_ASSETS_PENDING`; chỉ đóng trạng thái hình ảnh khi asset đã được tích hợp và QA.
-
-**Acceptance:** card chạy với ảnh mẫu hoặc CSS fallback; mọi ảnh mẫu được nhận diện rõ trong inventory; inventory liệt kê ảnh chính thức cần người dùng bổ sung; thay ảnh mẫu bằng ảnh thật không yêu cầu viết lại layout.
+### FR-12 — Tương thích với Repository hiện tại (P0)
+- Tích hợp sạch sẽ vào nền tảng React + TypeScript + Vite hiện có của dự án `celebration_cards`.
+- Không làm gãy lệnh `npm run build` (`tsc --noEmit && vite build`) hoặc các route/API hiện hữu nếu không có kế hoạch migration rõ ràng.
