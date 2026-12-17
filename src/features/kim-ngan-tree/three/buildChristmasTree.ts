@@ -348,6 +348,7 @@ export function buildChristmasTree(partialTheme?: Partial<ChristmasTreeTheme>): 
 
   const dummy = new THREE.Object3D();
   const bulbPhases: number[] = [];
+  const bulbSpeeds: number[] = [];
   const baseColor = new THREE.Color(theme.warmGoldColor);
   const blushTint = new THREE.Color(theme.blushPinkColor);
   const tempColor = new THREE.Color();
@@ -361,7 +362,9 @@ export function buildChristmasTree(partialTheme?: Partial<ChristmasTreeTheme>): 
 
     tempColor.copy(baseColor).lerp(blushTint, i % 5 === 0 ? 0.35 : 0);
     fairyLights.setColorAt(i, tempColor);
-    bulbPhases.push(i * 0.65);
+    // Scatter the peaks along the wire so they don't form a running light.
+    bulbPhases.push(i * 2.39996);
+    bulbSpeeds.push(1.65 + 0.45 * Math.sin(i * 7.17));
   }
   fairyLights.instanceMatrix.needsUpdate = true;
   if (fairyLights.instanceColor) {
@@ -391,8 +394,11 @@ export function buildChristmasTree(partialTheme?: Partial<ChristmasTreeTheme>): 
   const glowGeometry = new THREE.BufferGeometry().setFromPoints(
     Array.from({ length: lightCount }, (_, i) => garlandCurve.getPointAt(i / (lightCount - 1)))
   );
+  const glowColors = new THREE.BufferAttribute(new Float32Array(lightCount * 3), 3);
+  glowColors.setUsage(THREE.DynamicDrawUsage);
+  glowGeometry.setAttribute('color', glowColors);
   const glow = new THREE.PointsMaterial({
-    map: haloTexture, size: 0.53, transparent: true, opacity: 0.64,
+    map: haloTexture, size: 0.46, transparent: true, opacity: 0.58, vertexColors: true,
     depthWrite: false, blending: THREE.AdditiveBlending,
   });
   foliageGroup.add(new THREE.Points(glowGeometry, glow));
@@ -425,16 +431,13 @@ export function buildChristmasTree(partialTheme?: Partial<ChristmasTreeTheme>): 
   foliageGroup.add(starGroup);
 
   const update = (elapsed: number, climaxFactor: number, reducedMotion: boolean) => {
-    // Silky fairy light twinkle via instanceColor
+    // Keep a steady warm core and let only the soft halo shimmer.
     for (let i = 0; i < lightCount; i++) {
-      const wave = reducedMotion ? 1 : 0.62 + 0.38 * Math.sin(elapsed * 1.9 + bulbPhases[i]);
-      const boost = 1 + climaxFactor * 0.48;
-      tempColor.copy(baseColor).lerp(blushTint, i % 5 === 0 ? 0.35 : 0).multiplyScalar(wave * boost);
-      fairyLights.setColorAt(i, tempColor);
+      const pulse = reducedMotion ? 0 : Math.max(0, Math.sin(elapsed * bulbSpeeds[i] + bulbPhases[i]));
+      const intensity = 0.76 + 0.24 * pulse ** 4;
+      glowColors.setXYZ(i, intensity, intensity, intensity);
     }
-    if (fairyLights.instanceColor) {
-      fairyLights.instanceColor.needsUpdate = true;
-    }
+    glowColors.needsUpdate = true;
 
     // Gentle organic tree sway
     if (!reducedMotion) {
