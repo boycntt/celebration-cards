@@ -1,6 +1,6 @@
 ﻿import React, { useEffect, useRef } from 'react';
 import * as THREE from 'three';
-import type { HangingCardItem, KimNganTreeConfig } from '../data/kimNgan2412';
+import type { HangingCardItem, KimNganTreeConfig } from '../data/kimNgan2512';
 import { buildChristmasTree, type ChristmasTreeHandle } from './buildChristmasTree';
 import { buildHangingCards, type HangingCardsHandle } from './buildHangingCards';
 import { createSnowSystem } from './createSnowSystem';

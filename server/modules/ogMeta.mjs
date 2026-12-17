@@ -148,9 +148,10 @@ export function createOgMetaHandler({ distDir, manifest }) {
     res.setHeader('Content-Type', 'text/html; charset=utf-8');
 
     if (activeCard) {
-      if (activeCard.accessSlug === 'pkn2412' && req.path !== '/pkn2412') {
+      const canonicalPath = `/${encodeURIComponent(activeCard.accessSlug)}`;
+      if (activeCard.legacySlug && req.path !== canonicalPath) {
         const query = req.originalUrl.indexOf('?');
-        res.redirect(308, '/pkn2412' + (query < 0 ? '' : req.originalUrl.slice(query)));
+        res.redirect(308, canonicalPath + (query < 0 ? '' : req.originalUrl.slice(query)));
         return;
       }
       const origin = resolveOrigin(req);

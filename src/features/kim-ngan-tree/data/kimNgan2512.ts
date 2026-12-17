@@ -6,7 +6,7 @@
   | 'gift-tag';     // Thẻ quà tặng giấy thủ công
 
 export type CardCategory =
-  | 'birthday-wish' // Lời chúc sinh nhật 24/12 (ưu tiên #1)
+  | 'birthday-wish' // Lời chúc sinh nhật 25/12 (ưu tiên #1)
   | 'christmas-eve' // Lời chúc đêm Giáng sinh ấm áp
   | 'memory-photo'  // Khoảnh khắc / ảnh kỷ niệm
   | 'mini-note'     // Lời nhắn dịu dàng
@@ -74,7 +74,7 @@ export interface KimNganTreeConfig {
     name: 'Phan Kim Ngân';
     shortName: 'Kim Ngân';
     handle: '@pkngn.25';
-    eventDate: '24/12';
+    eventDate: '25/12';
     occasionTitle: string;
     treeTagline: string;
     heroAvatar: MemoryMediaAsset;
@@ -103,24 +103,24 @@ export interface KimNganTreeConfig {
   };
 }
 
-export const kimNgan2412Config: KimNganTreeConfig = {
-  id: 'kim-ngan-24-12-tree',
+export const kimNgan2512Config: KimNganTreeConfig = {
+  id: 'kim-ngan-25-12-tree',
   locale: 'vi-VN',
   persona: {
     name: 'Phan Kim Ngân',
     shortName: 'Kim Ngân',
     handle: '@pkngn.25',
-    eventDate: '24/12',
-    occasionTitle: 'Happy Birthday Kim Ngân · 24/12',
+    eventDate: '25/12',
+    occasionTitle: 'Happy Birthday Kim Ngân · 25/12',
     treeTagline:
-      'Cây thông phủ tuyết nhỏ mang theo những lời chúc sinh nhật dịu dàng nhất dành riêng cho Kim Ngân.',
+      'Đêm Noel 24/12, cây thông nhỏ đã lên đèn để đón sinh nhật Kim Ngân ngày 25/12.',
     heroAvatar: {
       status: 'ready',
       // A full-resolution portrait keeps the welcome screen crisp on modern displays.
       src: '/assets/kim-ngan-2412/photos/kn-card-01-blush-golden-glow.webp',
       sourceFilename: '674566054_18179985448389933_429598707316489471_n.jpg',
       alt: 'Chân dung dịu dàng của Phan Kim Ngân (@pkngn.25)',
-      caption: 'Phan Kim Ngân · 24/12',
+      caption: 'Phan Kim Ngân · 25/12',
       aspectRatio: '3:4',
       focalPoint: '50% 24%',
     },
@@ -137,7 +137,7 @@ export const kimNgan2412Config: KimNganTreeConfig = {
   },
   audio: {
     bgmSrc: '/assets/audio/winter-musicbox-warm.mp3',
-    bgmTitle: 'Giai điệu Sinh nhật 24/12',
+    bgmTitle: 'Giai điệu Sinh nhật 25/12',
     sfxEnabled: true,
     defaultMuted: false,
   },
@@ -150,9 +150,9 @@ export const kimNgan2412Config: KimNganTreeConfig = {
       position3D: [0.95, 1.35, 1.15],
       rotationY: 0.65,
       accentColor: '#be123c',
-      badgeLabel: '01 · Sinh Nhật 24/12',
+      badgeLabel: '01 · Sinh Nhật 25/12',
       title: 'Chúc mừng sinh nhật Kim Ngân!',
-      intro: 'Ngày 24/12 luôn rạng rỡ hơn vì có Kim Ngân.',
+      intro: 'Ngày 25/12 luôn rạng rỡ hơn vì có Kim Ngân.',
       message:
         'Chúc Kim Ngân bước sang tuổi mới thật nhiều sức khỏe, bình an và luôn tỏa sáng dịu dàng theo cách riêng của mình. Mong mọi điều ngọt ngào nhất sẽ luôn tìm đến bên Ngân.',
       signature: 'Gửi Kim Ngân với thật nhiều thương mến',
@@ -202,12 +202,12 @@ export const kimNgan2412Config: KimNganTreeConfig = {
       position3D: [1.25, 2.05, -0.45],
       rotationY: 1.85,
       accentColor: '#be123c',
-      badgeLabel: '03 · Nắng Ấm 24/12',
-      title: 'Sinh nhật trùng đêm Giáng sinh',
-      intro: 'Một sự trùng hợp thật dễ thương của tháng 12.',
+      badgeLabel: '03 · Đêm Noel 24/12',
+      title: 'Đêm Noel trước sinh nhật Ngân',
+      intro: 'Khi đồng hồ điểm nửa đêm, ngày 25/12 cũng vừa tới. Mừng sinh nhật Ngân!',
       message:
         'Ngoài trời có thể se lạnh, nhưng nụ cười của Kim Ngân luôn mang lại cảm giác ấm áp như nắng sớm mùa đông. Chúc Ngân một đêm 24/12 thật trọn vẹn niềm vui.',
-      signature: 'Từ một góc nắng 24/12',
+      signature: 'Gửi Ngân một chút ấm áp đêm Noel',
       media: {
         status: 'ready',
         src: '/assets/kim-ngan-2412/photos/kn-card-03-sunlit-2412-wreath.webp',
@@ -229,7 +229,7 @@ export const kimNgan2412Config: KimNganTreeConfig = {
       rotationY: -2.15,
       accentColor: '#fbcfe8',
       badgeLabel: '04 · Đêm Đông Lộng Lẫy',
-      title: 'Nhân vật chính của đêm 24/12',
+      title: 'Nhân vật chính của ngày 25/12',
       intro: 'Hôm nay là ngày dành riêng cho Kim Ngân.',
       message:
         'Dù ở bất kỳ đâu, mong Ngân luôn tự tin, kiêu hãnh và được yêu thương hết mực như nhân vật chính trong câu chuyện đẹp nhất của riêng mình.',
@@ -284,7 +284,7 @@ export const kimNgan2412Config: KimNganTreeConfig = {
       title: 'Trước khi thắp sáng ngôi sao...',
       intro: 'Cảm ơn Kim Ngân đã mở từng tấm thiệp nhỏ trên cây thông này.',
       message:
-        'Mỗi khoảnh khắc của Ngân đều rất đáng quý. Hãy chạm vào Ngôi sao vàng trên đỉnh cây để mở lời chúc sinh nhật đặc biệt nhất đêm 24/12 nhé!',
+        'Mỗi khoảnh khắc của Ngân đều rất đáng quý. Hãy chạm vào Ngôi sao vàng trên đỉnh cây để mở lời chúc sinh nhật đặc biệt nhất dành cho Ngân nhé!',
       signature: 'Hẹn Ngân ở đỉnh cây thông',
       media: {
         status: 'ready',
@@ -300,23 +300,23 @@ export const kimNgan2412Config: KimNganTreeConfig = {
     },
   ],
   climax: {
-    starTitle: 'Ngôi sao Sinh nhật 24/12 của Kim Ngân',
+    starTitle: 'Ngôi sao Sinh nhật 25/12 của Kim Ngân',
     recommendedCardsBeforeClimax: 3,
     allowDirectTrigger: true,
-    headline: 'Chúc mừng sinh nhật Phan Kim Ngân — Đêm 24/12 rực rỡ nhất!',
+    headline: 'Chúc mừng sinh nhật Phan Kim Ngân · 25/12!',
     finalLetter: [
       'Kim Ngân thân mến,',
-      'Ngày 24/12 là ngày thật đặc biệt — không chỉ vì ánh đèn Giáng sinh ấm áp khắp phố, mà trước hết vì đây là ngày sinh nhật của Kim Ngân.',
-      'Chúc Ngân bước sang tuổi mới luôn giữ được nét dịu dàng, an nhiên và trái tim ấm áp. Mong rằng mọi ước mơ của Ngân dưới ánh sao 24/12 đêm nay đều sẽ nhẹ nhàng nở hoa.',
+      'Đêm Noel 24/12, cả phố lên đèn. Sang ngày 25/12, có thêm một lý do để thắp nến và hát mừng. Hôm nay là sinh nhật Ngân!',
+      'Chúc Ngân bước sang tuổi mới luôn giữ được nét dịu dàng, an nhiên và trái tim ấm áp. Mong rằng mọi ước mơ của Ngân dưới ánh sao đêm nay đều sẽ nhẹ nhàng nở hoa.',
     ],
-    closingWish: 'Happy Birthday Phan Kim Ngân · 24/12!',
+    closingWish: 'Happy Birthday Phan Kim Ngân · 25/12!',
     signature: 'Với tất cả sự trân trọng và yêu mến',
     climaxMedia: {
       status: 'ready',
       src: '/assets/kim-ngan-2412/photos/kn-climax-star-wish-tree.webp',
       sourceFilename: '655065231_18112300498707432_2309257905924735571_n.jpg',
       alt: 'Kim Ngân đứng trước cây thông Noel phủ tuyết gắn nơ nhung đỏ rực rỡ',
-      caption: 'Under the 24/12 Wish Tree — Khoảnh khắc ước nguyện sinh nhật',
+      caption: 'Under the 25/12 Wish Tree — Khoảnh khắc ước nguyện sinh nhật',
       aspectRatio: '4:5',
       focalPoint: '50% 30%',
     },
@@ -327,4 +327,4 @@ export const kimNgan2412Config: KimNganTreeConfig = {
   },
 };
 
-export default kimNgan2412Config;
+export default kimNgan2512Config;

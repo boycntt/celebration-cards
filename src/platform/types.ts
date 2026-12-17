@@ -20,6 +20,7 @@ export interface CardBackendOptions {
 
 export interface CardManifestEntry {
   accessSlug: string;
+  legacySlug?: string;
   status: 'active' | 'coming-soon';
   validFrom: string;
   validTo: string;

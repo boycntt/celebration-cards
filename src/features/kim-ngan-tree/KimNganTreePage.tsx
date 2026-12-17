@@ -10,7 +10,7 @@ import { FallbackTree2D } from './components/FallbackTree2D';
 import { StarClimaxModal } from './components/StarClimaxModal';
 import { TreeHUD } from './components/TreeHUD';
 import { WelcomeOverlay } from './components/WelcomeOverlay';
-import { kimNgan2412Config, type HangingCardItem } from './data/kimNgan2412';
+import { kimNgan2512Config, type HangingCardItem } from './data/kimNgan2512';
 
 const loadTreeSceneCanvas = () =>
   import('./three/TreeSceneCanvas').then((m) => ({ default: m.TreeSceneCanvas }));
@@ -22,7 +22,7 @@ const TreeStageLoadingFallback: React.FC = () => (
     <div className="flex flex-col items-center gap-3 text-center">
       <Sparkles className="h-7 w-7 animate-pulse" aria-hidden="true" />
       <p className="text-xs font-medium tracking-wide text-[#F6F4F0]/80">
-        Đang thắp đèn cây thông 24/12...
+        Đang thắp đèn cây thông 25/12...
       </p>
     </div>
   </div>
@@ -40,9 +40,9 @@ function getInitialReducedMotion(): boolean {
 }
 
 export const KimNganTreePage: React.FC = () => {
-  const config = kimNgan2412Config;
+  const config = kimNgan2512Config;
   const canonicalUrl = useMemo(() =>
-    document.querySelector<HTMLLinkElement>('link[rel="canonical"]')?.href ?? buildCanonicalCardUrl('pkn2412'), []);
+    document.querySelector<HTMLLinkElement>('link[rel="canonical"]')?.href ?? buildCanonicalCardUrl('pkn2512'), []);
 
   useDocumentHead({
     title: config.persona.occasionTitle,
@@ -384,7 +384,7 @@ export const KimNganTreePage: React.FC = () => {
         onSelectStar={handleSelectStar}
       />
 
-      {/* Star Climax 24/12 Final Letter Modal */}
+      {/* Star Climax 25/12 Final Letter Modal */}
       <StarClimaxModal
         isOpen={climaxActive}
         climax={config.climax}

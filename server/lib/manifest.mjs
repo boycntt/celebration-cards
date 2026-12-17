@@ -13,6 +13,7 @@ const cardsBySlug = new Map();
 for (const card of cards) {
   if (card && typeof card.accessSlug === 'string' && card.accessSlug.trim()) {
     cardsBySlug.set(card.accessSlug.trim().toLowerCase(), card);
+    if (card.legacySlug) cardsBySlug.set(card.legacySlug.toLowerCase(), card);
   }
 }
 

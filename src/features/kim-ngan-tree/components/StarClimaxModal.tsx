@@ -1,6 +1,6 @@
 ﻿import React, { useEffect, useState } from 'react';
 import { Flame, RotateCcw, Share2, Sparkles, X } from 'lucide-react';
-import type { StarClimaxConfig } from '../data/kimNgan2412';
+import type { StarClimaxConfig } from '../data/kimNgan2512';
 import { SafePortraitImage } from './SafePortraitImage';
 
 export interface StarClimaxModalProps {
@@ -83,18 +83,18 @@ export const StarClimaxModal: React.FC<StarClimaxModalProps> = ({
 
         {/* Scrollable Body */}
         <div className="overflow-y-auto px-5 py-5 sm:px-7">
-          {/* Under the 24/12 Wish Tree Photo */}
+          {/* Under the 25/12 Wish Tree Photo */}
           <div className="mx-auto max-w-[310px]">
             <div className="rounded-2xl border border-[#E8D9C8] bg-white p-2.5 pb-3 shadow-[0_12px_30px_rgba(35,29,38,0.12)]">
               <div className="aspect-[4/5] w-full overflow-hidden rounded-xl bg-[#FAF0E4]">
                 <SafePortraitImage
                   asset={climax.climaxMedia}
                   loading="eager"
-                  fallbackLabel="Under the 24/12 Wish Tree"
+                  fallbackLabel="Under the 25/12 Wish Tree"
                 />
               </div>
               <p className="mt-2.5 text-center text-xs font-medium text-[#746770]">
-                {climax.climaxMedia.caption || 'Under the 24/12 Wish Tree'}
+                {climax.climaxMedia.caption || 'Under the 25/12 Wish Tree'}
               </p>
             </div>
           </div>
@@ -108,7 +108,7 @@ export const StarClimaxModal: React.FC<StarClimaxModalProps> = ({
             {climax.headline}
           </h2>
 
-          {/* Final 24/12 Birthday Letter */}
+          {/* Final 25/12 Birthday Letter */}
           <div className="mt-4 space-y-3 rounded-2xl border border-[#EBD8C3] bg-[#FAF2E8]/70 p-4 text-sm leading-relaxed text-[#231D26]/90 sm:p-5 sm:text-[15px]">
             {climax.finalLetter.map((paragraph, idx) => (
               <p key={idx}>{paragraph}</p>
@@ -133,12 +133,12 @@ export const StarClimaxModal: React.FC<StarClimaxModalProps> = ({
                 className="inline-flex w-full items-center justify-center gap-2 rounded-full bg-gradient-to-r from-[#A62C3C] via-[#C23B4E] to-[#A62C3C] px-6 py-3.5 text-sm font-semibold text-[#FFF9F2] shadow-[0_10px_28px_rgba(166,44,60,0.35)] transition hover:brightness-110 active:scale-[0.98] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#F3C677]"
               >
                 <Flame className="h-4 w-4 text-[#F3C677]" aria-hidden="true" />
-                <span>Nhắm mắt &amp; Ước một điều ước 24/12 ✨</span>
+                <span>Nhắm mắt &amp; Ước một điều ước 25/12 ✨</span>
               </button>
             ) : (
               <div className="w-full rounded-2xl border border-[#F3C677] bg-gradient-to-r from-[#FFF4D6] via-[#FFF9F2] to-[#FDEEF2] px-4 py-3 text-center shadow-sm">
                 <p className="text-sm font-semibold text-[#A62C3C]">
-                  Điều ước 24/12 của Kim Ngân đã được gửi lên bầu trời sao ✨
+                  Điều ước 25/12 của Kim Ngân đã được gửi lên bầu trời sao ✨
                 </p>
                 <p className="mt-0.5 text-xs text-[#746770]">
                   Chúc mọi điều dịu dàng và tốt đẹp nhất sẽ luôn nở hoa bên Ngân!

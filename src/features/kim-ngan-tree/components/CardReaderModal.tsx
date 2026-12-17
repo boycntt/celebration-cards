@@ -8,7 +8,7 @@ import {
   Sparkles,
   X,
 } from 'lucide-react';
-import type { HangingCardItem } from '../data/kimNgan2412';
+import type { HangingCardItem } from '../data/kimNgan2512';
 import { SafePortraitImage } from './SafePortraitImage';
 import './cardReader.css';
 
@@ -58,6 +58,7 @@ export const CardReaderModal: React.FC<CardReaderModalProps> = ({
   }, [card, onClose, onPrev, onNext]);
 
   if (!card) return null;
+  const cardDate = card.category === 'christmas-eve' ? '24/12' : '25/12';
 
   const handleCelebrate = () => {
     setEffectPopped(true);
@@ -99,7 +100,7 @@ export const CardReaderModal: React.FC<CardReaderModalProps> = ({
               {card.badgeLabel}
             </span>
             <span className="rounded-md border border-[#D8C3B0] bg-[#FAF0E4] px-2 py-0.5 text-[10px] font-semibold tracking-[0.16em] text-[#746770]">
-              24.12
+              {cardDate.replace('/', '.')}
             </span>
           </div>
 
@@ -137,7 +138,7 @@ export const CardReaderModal: React.FC<CardReaderModalProps> = ({
               ) : (
                 <div className="flex aspect-[4/5] w-full flex-col justify-between rounded-lg border border-dashed border-[#E2C7B0] bg-gradient-to-br from-[#FFF9F2] to-[#FDEEF2] p-5 text-center">
                   <span className="text-[11px] font-semibold uppercase tracking-[0.2em] text-[#A62C3C]">
-                    Ghi chú · 24/12
+                    Ghi chú · {cardDate}
                   </span>
                   <div className="my-auto space-y-3">
                     <p

@@ -1,6 +1,6 @@
 ﻿import React from 'react';
 import { Check, Sparkles } from 'lucide-react';
-import type { KimNganTreeConfig } from '../data/kimNgan2412';
+import type { KimNganTreeConfig } from '../data/kimNgan2512';
 import { SafePortraitImage } from './SafePortraitImage';
 
 export interface FallbackTree2DProps {
@@ -43,7 +43,7 @@ export const FallbackTree2D: React.FC<FallbackTree2DProps> = ({
             {config.climax.starTitle}
           </span>
           <span className="text-xs text-[#F6F4F0]/75">
-            Chạm để mở bức thư Sinh nhật 24/12 cuối cùng
+            Chạm để mở bức thư Sinh nhật 25/12 cuối cùng
           </span>
         </button>
 

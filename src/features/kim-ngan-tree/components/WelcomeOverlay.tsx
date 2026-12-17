@@ -1,6 +1,6 @@
 ﻿import React from 'react';
 import { Sparkles, Volume2, VolumeX } from 'lucide-react';
-import type { KimNganTreeConfig } from '../data/kimNgan2412';
+import type { KimNganTreeConfig } from '../data/kimNgan2512';
 import { SafePortraitImage } from './SafePortraitImage';
 
 export interface WelcomeOverlayProps {
@@ -85,7 +85,7 @@ export const WelcomeOverlay: React.FC<WelcomeOverlayProps> = ({
 
         {/* Gentle Tagline */}
         <p className="mx-auto mt-4 max-w-sm text-sm leading-relaxed text-[#F6F4F0]/85">
-          Giữa đêm đông 24/12, có một cây thông nhỏ lưu giữ 6 tấm thiệp và những khoảnh khắc thật đẹp dành riêng cho Ngân.
+          Từ đêm Noel 24/12 đến sinh nhật Ngân 25/12, có sáu tấm thiệp nhỏ chờ Ngân mở trên cây thông này.
         </p>
 
         {/* Primary CTA */}

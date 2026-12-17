@@ -1,6 +1,6 @@
 ﻿import React, { useEffect, useState } from 'react';
 import { Sparkles } from 'lucide-react';
-import type { MemoryMediaAsset } from '../data/kimNgan2412';
+import type { MemoryMediaAsset } from '../data/kimNgan2512';
 
 export interface SafePortraitImageProps {
   asset: MemoryMediaAsset;
@@ -38,7 +38,7 @@ export const SafePortraitImage: React.FC<SafePortraitImageProps> = ({
           <Sparkles className="h-5 w-5" aria-hidden="true" />
         </div>
         <span className="text-[11px] font-semibold uppercase tracking-[0.18em] text-[#A62C3C]">
-          24/12 · Kim Ngân
+          25/12 · Kim Ngân
         </span>
         {(fallbackLabel || asset.caption) && (
           <p className="mt-1.5 line-clamp-2 max-w-[18ch] text-xs font-medium text-[#746770]">

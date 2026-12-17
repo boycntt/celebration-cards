@@ -36,7 +36,7 @@ export const App: React.FC = () => {
   useHeartbeat({ enabled: Boolean(route && route.Component) });
 
   useEffect(() => {
-    if (route?.accessSlug === 'pkn2412' && pathname !== '/pkn2412') {
+    if (route?.legacySlug && pathname !== `/${route.accessSlug}`) {
       const canonicalPath = `/${route.accessSlug}`;
       window.history.replaceState(window.history.state, '', `${canonicalPath}${window.location.search}${window.location.hash}`);
       setPathname(canonicalPath);

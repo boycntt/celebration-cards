@@ -1,5 +1,5 @@
 ﻿import * as THREE from 'three';
-import type { HangingCardItem } from '../data/kimNgan2412';
+import type { HangingCardItem } from '../data/kimNgan2512';
 
 export interface HangingCardsHandle {
   group: THREE.Group;
@@ -140,7 +140,7 @@ function createFallbackStarPhotoTexture(label: string, accentHex: string): THREE
     ctx.fillStyle = '#231D26';
     ctx.font = 'bold 34px Georgia, serif';
     ctx.textAlign = 'center';
-    ctx.fillText('24/12', 128, 124);
+    ctx.fillText('Kim Ngân', 128, 124);
 
     ctx.fillStyle = '#746770';
     ctx.font = '18px sans-serif';

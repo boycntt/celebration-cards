@@ -9,7 +9,7 @@ import {
   VolumeX,
   Wind,
 } from 'lucide-react';
-import type { KimNganTreeConfig } from '../data/kimNgan2412';
+import type { KimNganTreeConfig } from '../data/kimNgan2512';
 import { SafePortraitImage } from './SafePortraitImage';
 
 export interface TreeHUDProps {
@@ -165,7 +165,7 @@ export const TreeHUD: React.FC<TreeHUDProps> = ({
               className="inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-[#F3C677] via-[#F7D794] to-[#F2A7B5] px-5 py-2.5 text-xs font-semibold text-[#231D26] shadow-[0_8px_25px_rgba(243,198,119,0.45)] transition hover:scale-[1.03] active:scale-[0.98] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#FFF9F2] sm:text-sm"
             >
               <Sparkles className="h-4 w-4 text-[#A62C3C]" aria-hidden="true" />
-              <span>Thắp sáng Ngôi Sao 24/12</span>
+              <span>Thắp sáng Ngôi Sao 25/12</span>
             </button>
           )}
 

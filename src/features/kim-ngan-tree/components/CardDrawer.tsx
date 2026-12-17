@@ -1,6 +1,6 @@
 ﻿import React, { useEffect } from 'react';
 import { Check, Sparkles, X } from 'lucide-react';
-import type { HangingCardItem, StarClimaxConfig } from '../data/kimNgan2412';
+import type { HangingCardItem, StarClimaxConfig } from '../data/kimNgan2512';
 import { SafePortraitImage } from './SafePortraitImage';
 
 export interface CardDrawerProps {
@@ -54,7 +54,7 @@ export const CardDrawer: React.FC<CardDrawerProps> = ({
         <div className="flex items-center justify-between border-b border-[#F3C677]/20 px-5 py-4">
           <div>
             <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-[#F3C677]">
-              Phan Kim Ngân · 24/12
+              Phan Kim Ngân · 25/12
             </p>
             <h2
               id="card-drawer-title"

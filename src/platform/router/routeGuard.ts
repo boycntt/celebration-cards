@@ -29,7 +29,7 @@ export function resolveValidCardRoute(
     (item) =>
       item.status === 'active' &&
       Boolean(item.Component) &&
-      item.accessSlug.toLowerCase() === normalized &&
+      (item.accessSlug.toLowerCase() === normalized || item.legacySlug?.toLowerCase() === normalized) &&
       isRouteWithinValidWindow(item, now)
   );
 
