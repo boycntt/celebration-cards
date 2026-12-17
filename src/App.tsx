@@ -36,6 +36,14 @@ export const App: React.FC = () => {
   useHeartbeat({ enabled: Boolean(route && route.Component) });
 
   useEffect(() => {
+    if (route?.accessSlug === 'pkn2412' && pathname !== '/pkn2412') {
+      const canonicalPath = `/${route.accessSlug}`;
+      window.history.replaceState(window.history.state, '', `${canonicalPath}${window.location.search}${window.location.hash}`);
+      setPathname(canonicalPath);
+    }
+  }, [pathname, route]);
+
+  useEffect(() => {
     if (!route || !route.Component) {
       document.title = DEFAULT_NOT_FOUND_TITLE;
     } else if (route.meta?.title) {

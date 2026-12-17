@@ -5,6 +5,7 @@ export interface DocumentHeadOptions {
   description?: string;
   themeColor?: string;
   fontUrls?: string[];
+  canonicalUrl?: string;
 }
 
 function upsertMetaTag(name: string, content: string): HTMLMetaElement {
@@ -23,6 +24,7 @@ export function useDocumentHead({
   description,
   themeColor,
   fontUrls = [],
+  canonicalUrl,
 }: DocumentHeadOptions): void {
   const fontUrlsKey = fontUrls.join('|');
 
@@ -41,6 +43,17 @@ export function useDocumentHead({
       upsertMetaTag('theme-color', themeColor);
     }
   }, [themeColor]);
+
+  useEffect(() => {
+    if (!canonicalUrl) return;
+
+    if (document.head.querySelector('link[rel="canonical"]')) return;
+    const link = document.createElement('link');
+    link.rel = 'canonical';
+    link.href = canonicalUrl;
+    document.head.appendChild(link);
+    return () => link.remove();
+  }, [canonicalUrl]);
 
   useEffect(() => {
     const urls = fontUrlsKey ? fontUrlsKey.split('|').filter(Boolean) : [];

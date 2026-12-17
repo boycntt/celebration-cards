@@ -2,6 +2,7 @@
 import confetti from 'canvas-confetti';
 import { Sparkles } from 'lucide-react';
 import { useDocumentHead } from '../../platform/hooks/useDocumentHead';
+import { buildCanonicalCardUrl } from '../../platform/router/urlParams';
 import { useTreeAudio } from './audio/useTreeAudio';
 import { CardDrawer } from './components/CardDrawer';
 import { CardReaderModal } from './components/CardReaderModal';
@@ -40,12 +41,15 @@ function getInitialReducedMotion(): boolean {
 
 export const KimNganTreePage: React.FC = () => {
   const config = kimNgan2412Config;
+  const canonicalUrl = useMemo(() =>
+    document.querySelector<HTMLLinkElement>('link[rel="canonical"]')?.href ?? buildCanonicalCardUrl('pkn2412'), []);
 
   useDocumentHead({
     title: config.persona.occasionTitle,
     description: config.persona.treeTagline,
     themeColor: '#161424',
     fontUrls: FONT_URLS,
+    canonicalUrl,
   });
 
   // Add noindex, nofollow meta tag when configured
@@ -82,6 +86,7 @@ export const KimNganTreePage: React.FC = () => {
   const [useFallback2D, setUseFallback2D] = useState(false);
   const [toastMessage, setToastMessage] = useState<string | null>(null);
   const focusFallbackTimerRef = useRef<number | null>(null);
+  const [pendingCardId, setPendingCardId] = useState<string | null>(null);
 
   const clearFocusFallbackTimer = useCallback(() => {
     if (focusFallbackTimerRef.current !== null) {
@@ -123,59 +128,57 @@ export const KimNganTreePage: React.FC = () => {
     audio.unlockAndPlay();
   }, [audio]);
 
-  const handleSelectCard = useCallback(
-    (cardId: string) => {
-      clearFocusFallbackTimer();
-      setClimaxActive(false);
-      setActiveCardId(cardId);
-      markCardOpened(cardId);
-      audio.playOpen();
+  const handleSelectCard = useCallback((cardId: string) => {
+    setClimaxActive(false);
+    setPendingCardId(null);
+    setIsCardModalOpen(false);
+    setActiveCardId(cardId);
+  }, []);
 
-      // In 2D fallback or reduced motion, open the modal immediately
-      if (useFallback2D || reducedMotion) {
-        setIsCardModalOpen(true);
-        return;
-      }
+  const handleCardFocused = useCallback((cardId: string) => {
+    if (cardId !== activeCardId || isCardModalOpen) return;
+    clearFocusFallbackTimer();
+    markCardOpened(cardId);
+    audio.playOpen();
+    setIsCardModalOpen(true);
+  }, [activeCardId, isCardModalOpen, clearFocusFallbackTimer, markCardOpened, audio.playOpen]);
 
-      // Safety fallback: never hang if 3D camera focus callback is delayed or missed
-      focusFallbackTimerRef.current = window.setTimeout(() => {
-        focusFallbackTimerRef.current = null;
-        setIsCardModalOpen(true);
-      }, 750);
-    },
-    [audio, clearFocusFallbackTimer, markCardOpened, reducedMotion, useFallback2D]
-  );
-
-  const handleCardFocused = useCallback(
-    (cardId: string) => {
-      clearFocusFallbackTimer();
-      setActiveCardId(cardId);
-      setIsCardModalOpen(true);
-    },
-    [clearFocusFallbackTimer]
-  );
+  useEffect(() => {
+    if (!activeCardId || isCardModalOpen) return;
+    if (useFallback2D || reducedMotion) {
+      handleCardFocused(activeCardId);
+      return;
+    }
+    // Recover if the scene fails to mount or stops delivering frames.
+    focusFallbackTimerRef.current = window.setTimeout(() => handleCardFocused(activeCardId), 3000);
+    return clearFocusFallbackTimer;
+  }, [activeCardId, isCardModalOpen, useFallback2D, reducedMotion, handleCardFocused, clearFocusFallbackTimer]);
 
   const handleCloseCard = useCallback(() => {
-    clearFocusFallbackTimer();
+    setPendingCardId(null);
     setIsCardModalOpen(false);
     setActiveCardId(null);
     audio.playClose();
-  }, [audio, clearFocusFallbackTimer]);
+  }, [audio]);
 
-  const handleStepCard = useCallback(
-    (direction: -1 | 1) => {
-      if (!activeCardId) return;
-      const idx = config.cards.findIndex((c) => c.id === activeCardId);
-      if (idx === -1) return;
-      const nextIdx = (idx + direction + config.cards.length) % config.cards.length;
-      const nextCard = config.cards[nextIdx];
-      setActiveCardId(nextCard.id);
-      markCardOpened(nextCard.id);
-      setIsCardModalOpen(true);
-      audio.playOpen();
-    },
-    [activeCardId, audio, config.cards, markCardOpened]
-  );
+  const handleStepCard = (direction: -1 | 1) => {
+    if (!activeCard || pendingCardId) return;
+    const index = config.cards.indexOf(activeCard);
+    const next = config.cards[(index + direction + config.cards.length) % config.cards.length];
+    if (reducedMotion) {
+      handleSelectCard(next.id);
+      return;
+    }
+    audio.playClose();
+    setPendingCardId(next.id);
+  };
+
+  useEffect(() => {
+    if (!pendingCardId) return;
+    // User styles may suppress animationend.
+    const timer = window.setTimeout(() => handleSelectCard(pendingCardId), 450);
+    return () => window.clearTimeout(timer);
+  }, [pendingCardId, handleSelectCard]);
 
   const handleOpenNextUnopened = useCallback(() => {
     const nextUnopened =
@@ -250,7 +253,7 @@ export const KimNganTreePage: React.FC = () => {
   }, []);
 
   const handleShare = useCallback(async () => {
-    const shareUrl = window.location.href;
+    const shareUrl = canonicalUrl;
     try {
       if (navigator.share) {
         await navigator.share({
@@ -267,7 +270,7 @@ export const KimNganTreePage: React.FC = () => {
     } catch {
       // User cancelled share or clipboard unavailable
     }
-  }, [config.persona.occasionTitle, config.persona.treeTagline]);
+  }, [canonicalUrl, config.persona.occasionTitle, config.persona.treeTagline]);
 
   useEffect(() => {
     if (!toastMessage) return;
@@ -325,7 +328,7 @@ export const KimNganTreePage: React.FC = () => {
       )}
 
       {/* HUD Overlay (hidden while WelcomeOverlay is open) */}
-      {!showWelcome && (
+      {!showWelcome && !activeCardId && (
         <TreeHUD
           persona={config.persona}
           openedCount={openedCardIds.length}
@@ -354,7 +357,12 @@ export const KimNganTreePage: React.FC = () => {
       />
 
       {/* Tactile Paper-Craft Card Reader Modal */}
+      {activeCardId && !isCardModalOpen && (
+        <div className="absolute inset-0 z-30" role="status" aria-label="Đang chuyển đến thiệp" />
+      )}
       <CardReaderModal
+        key={activeCardId}
+        onClosed={pendingCardId ? () => handleSelectCard(pendingCardId) : undefined}
         card={isCardModalOpen ? activeCard : null}
         totalCards={config.cards.length}
         reducedMotion={reducedMotion}

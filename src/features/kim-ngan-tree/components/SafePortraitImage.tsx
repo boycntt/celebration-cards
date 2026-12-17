@@ -8,6 +8,7 @@ export interface SafePortraitImageProps {
   imgClassName?: string;
   fallbackLabel?: string;
   loading?: 'eager' | 'lazy';
+  thumbnail?: boolean;
 }
 
 export const SafePortraitImage: React.FC<SafePortraitImageProps> = ({
@@ -16,6 +17,7 @@ export const SafePortraitImage: React.FC<SafePortraitImageProps> = ({
   imgClassName = '',
   fallbackLabel,
   loading = 'lazy',
+  thumbnail = false,
 }) => {
   const [hasError, setHasError] = useState(false);
 
@@ -49,9 +51,11 @@ export const SafePortraitImage: React.FC<SafePortraitImageProps> = ({
 
   return (
     <img
-      src={asset.src!}
+      src={(thumbnail && asset.textureSrc) || asset.src!}
       alt={asset.alt}
       loading={loading}
+      decoding="async"
+      fetchPriority={loading === 'eager' ? 'high' : 'auto'}
       onError={() => setHasError(true)}
       style={{ objectPosition: asset.focalPoint || '50% 32%' }}
       className={`h-full w-full object-cover ${imgClassName} ${className}`}

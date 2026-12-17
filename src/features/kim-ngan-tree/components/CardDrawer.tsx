@@ -96,6 +96,7 @@ export const CardDrawer: React.FC<CardDrawerProps> = ({
                 <div className="h-14 w-12 shrink-0 overflow-hidden rounded-xl border border-[#F3C677]/35 bg-[#FFF9F2]">
                   <SafePortraitImage
                     asset={card.media}
+                    thumbnail
                     fallbackLabel={`#${card.order}`}
                   />
                 </div>

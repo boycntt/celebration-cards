@@ -116,12 +116,13 @@ export const kimNgan2412Config: KimNganTreeConfig = {
       'Cây thông phủ tuyết nhỏ mang theo những lời chúc sinh nhật dịu dàng nhất dành riêng cho Kim Ngân.',
     heroAvatar: {
       status: 'ready',
-      src: '/assets/kim-ngan-2412/photos/kn-hero-avatar.webp',
-      sourceFilename: '846087071_18197988874389933_3042435843782001203_n.jpg',
+      // A full-resolution portrait keeps the welcome screen crisp on modern displays.
+      src: '/assets/kim-ngan-2412/photos/kn-card-01-blush-golden-glow.webp',
+      sourceFilename: '674566054_18179985448389933_429598707316489471_n.jpg',
       alt: 'Chân dung dịu dàng của Phan Kim Ngân (@pkngn.25)',
       caption: 'Phan Kim Ngân · 24/12',
-      aspectRatio: '1:1',
-      focalPoint: '50% 30%',
+      aspectRatio: '3:4',
+      focalPoint: '50% 24%',
     },
   },
   theme: {
@@ -132,7 +133,7 @@ export const kimNgan2412Config: KimNganTreeConfig = {
     warmGoldColor: '#f3d078',
     blushPinkColor: '#fbcfe8',
     snowEnabled: true,
-    fairyLightsCount: 48,
+    fairyLightsCount: 96,
   },
   audio: {
     bgmSrc: '/assets/audio/winter-musicbox-warm.mp3',

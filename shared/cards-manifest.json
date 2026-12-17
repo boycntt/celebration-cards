@@ -9,7 +9,10 @@
         "title": "Happy Birthday Phan Kim Ngân · 24/12",
         "description": "Cây thông phủ tuyết 3D mang theo những lời chúc sinh nhật 24/12 dịu dàng nhất dành riêng cho Phan Kim Ngân (@pkngn.25).",
         "ogImage": "/assets/kim-ngan-2412/photos/kn-climax-star-wish-tree.webp",
-        "themeColor": "#0f172a"
+        "ogImageWidth": 1120,
+        "ogImageHeight": 1400,
+        "noindex": true,
+        "themeColor": "#161424"
       }
     },
     {

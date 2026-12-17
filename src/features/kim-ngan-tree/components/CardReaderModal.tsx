@@ -10,12 +10,14 @@ import {
 } from 'lucide-react';
 import type { HangingCardItem } from '../data/kimNgan2412';
 import { SafePortraitImage } from './SafePortraitImage';
+import './cardReader.css';
 
 export interface CardReaderModalProps {
   card: HangingCardItem | null;
   totalCards: number;
   reducedMotion: boolean;
   onClose: () => void;
+  onClosed?: () => void;
   onPrev: () => void;
   onNext: () => void;
   onMicroEffect?: (effect: HangingCardItem['microInteraction']) => void;
@@ -26,6 +28,7 @@ export const CardReaderModal: React.FC<CardReaderModalProps> = ({
   totalCards,
   reducedMotion,
   onClose,
+  onClosed,
   onPrev,
   onNext,
   onMicroEffect,
@@ -41,6 +44,7 @@ export const CardReaderModal: React.FC<CardReaderModalProps> = ({
   useEffect(() => {
     if (!card) return;
     const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.repeat) return;
       if (e.key === 'Escape') {
         onClose();
       } else if (e.key === 'ArrowLeft') {
@@ -63,17 +67,23 @@ export const CardReaderModal: React.FC<CardReaderModalProps> = ({
 
   return (
     <div
+      data-reader-motion={reducedMotion ? undefined : onClosed ? 'closing' : 'opening'}
       className="fixed inset-0 z-30 flex items-center justify-center bg-[#161424]/70 px-3 py-4 backdrop-blur-sm sm:px-6"
       role="dialog"
       aria-modal="true"
       aria-labelledby="card-reader-title"
       onClick={(e) => {
-        if (e.target === e.currentTarget) onClose();
+        if (!onClosed && e.target === e.currentTarget) onClose();
       }}
     >
       <article
+        onAnimationEnd={(event) => {
+          if (event.target === event.currentTarget && event.animationName === 'kn-card-close') {
+            onClosed?.();
+          }
+        }}
         className={`relative flex max-h-[88dvh] w-full max-w-[490px] flex-col overflow-hidden rounded-[26px] border border-[#EBD8C3] bg-[#FFF9F2] text-[#231D26] shadow-[0_28px_70px_rgba(10,8,20,0.65)] ${
-          reducedMotion ? '' : 'animate-[fadeIn_0.28s_ease-out]'
+          onClosed ? 'pointer-events-none' : ''
         }`}
       >
         {/* Decorative Washi Tape top-center */}

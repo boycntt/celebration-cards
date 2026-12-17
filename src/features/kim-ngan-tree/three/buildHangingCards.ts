@@ -253,6 +253,7 @@ export function buildHangingCards(cards: HangingCardItem[]): HangingCardsHandle 
     const fallbackTex = createFallbackStarPhotoTexture(card.badgeLabel, palette.primary);
     const photoMat = new THREE.MeshBasicMaterial({
       map: fallbackTex,
+      toneMapped: false,
     });
 
     const texUrl = card.media.textureSrc ?? card.media.src;
@@ -260,6 +261,11 @@ export function buildHangingCards(cards: HangingCardItem[]): HangingCardsHandle 
       textureLoader.load(
         texUrl,
         (loadedTex) => {
+          // Crop the portrait to a square before mapping it to the round bezel.
+          const { width, height } = loadedTex.image;
+          const [x, y] = (card.media.focalPoint ?? '50% 32%').split(' ').map(parseFloat);
+          loadedTex.repeat.set(Math.min(1, height / width), Math.min(1, width / height));
+          loadedTex.offset.set((1 - loadedTex.repeat.x) * x / 100, (1 - loadedTex.repeat.y) * (1 - y / 100));
           loadedTex.colorSpace = THREE.SRGBColorSpace;
           loadedTex.needsUpdate = true;
           photoMat.map = loadedTex;

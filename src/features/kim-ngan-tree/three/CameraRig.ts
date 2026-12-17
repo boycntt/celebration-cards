@@ -11,6 +11,7 @@ export type CameraRigState =
 const DEFAULT_CAMERA_POS = new THREE.Vector3(0, 2.25, 6.9);
 const DEFAULT_TARGET = new THREE.Vector3(0, 1.85, 0);
 const TRANSITION_DURATION = 0.65; // 650ms cubic-out
+const CARD_ORBIT_DURATION = 1.18;
 const IDLE_AUTOROTATE_DELAY = 3.5; // 3.5s
 
 function easeOutCubic(t: number): number {
@@ -33,6 +34,7 @@ export class CameraRig {
   private animElapsed = 0;
   private animStartMs = 0;
   private animDuration = TRANSITION_DURATION;
+  private orbitBetweenCards = false;
   private lastInteractionTime = 0;
   private onTransitionComplete?: () => void;
 
@@ -76,10 +78,11 @@ export class CameraRig {
     const focusPos = cardPos.clone().addScaledVector(cardNormal, 2.2);
     focusPos.y = Math.max(focusPos.y, 0.75);
 
+    const changingCard = this.state === 'CARD_OPEN';
     this.beginTransition('FOCUSING_CARD', focusPos, cardPos, reducedMotion, () => {
       this.state = 'CARD_OPEN';
       onArrived?.();
-    });
+    }, changingCard);
   }
 
   public focusStar(starPos: THREE.Vector3, reducedMotion: boolean): void {
@@ -132,7 +135,8 @@ export class CameraRig {
     targetCamPos: THREE.Vector3,
     targetLookAt: THREE.Vector3,
     reducedMotion: boolean,
-    onDone?: () => void
+    onDone?: () => void,
+    orbitBetweenCards = false
   ): void {
     this.state = nextState;
     this.controls.enabled = false;
@@ -153,8 +157,32 @@ export class CameraRig {
     this.endTarget.copy(targetLookAt);
     this.animElapsed = 0;
     this.animStartMs = performance.now();
-    this.animDuration = TRANSITION_DURATION;
+    this.orbitBetweenCards = orbitBetweenCards;
+    this.animDuration = orbitBetweenCards ? CARD_ORBIT_DURATION : TRANSITION_DURATION;
     this.onTransitionComplete = onDone;
+  }
+
+  // Pull back to reveal the tree, travel around its vertical axis, then approach
+  // the new portrait. A straight line between opposite cards crosses the trunk.
+  private updateCardOrbit(t: number): void {
+    const start = Math.atan2(this.startPos.x, this.startPos.z);
+    const end = Math.atan2(this.endPos.x, this.endPos.z);
+    const arc = Math.atan2(Math.sin(end - start), Math.cos(end - start));
+    const turn = THREE.MathUtils.smootherstep(t, 0.09, 0.91);
+    const angle = start + arc * turn;
+    const reveal = THREE.MathUtils.smoothstep(Math.min(t, 1 - t), 0, 0.39);
+    const distance = THREE.MathUtils.lerp(
+      Math.hypot(this.startPos.x, this.startPos.z),
+      Math.hypot(this.endPos.x, this.endPos.z),
+      turn
+    );
+    const radius = THREE.MathUtils.lerp(distance, DEFAULT_CAMERA_POS.z, reveal);
+    this.camera.position.set(
+      Math.sin(angle) * radius,
+      THREE.MathUtils.lerp(THREE.MathUtils.lerp(this.startPos.y, this.endPos.y, turn), DEFAULT_CAMERA_POS.y, reveal),
+      Math.cos(angle) * radius
+    );
+    this.controls.target.lerpVectors(this.startTarget, this.endTarget, turn).lerp(DEFAULT_TARGET, reveal);
   }
 
   public update(delta: number, reducedMotion: boolean): void {
@@ -166,11 +194,14 @@ export class CameraRig {
       this.animElapsed += Math.min(Math.max(delta, 0), 0.05);
       const wallElapsed = (performance.now() - this.animStartMs) / 1000;
       const effectiveElapsed = Math.max(this.animElapsed, wallElapsed);
-      const rawT = Math.min(effectiveElapsed / this.animDuration, 1);
-      const eased = easeOutCubic(rawT);
-
-      this.camera.position.lerpVectors(this.startPos, this.endPos, eased);
-      this.controls.target.lerpVectors(this.startTarget, this.endTarget, eased);
+      const rawT = reducedMotion ? 1 : Math.min(effectiveElapsed / this.animDuration, 1);
+      if (this.orbitBetweenCards && rawT < 1) {
+        this.updateCardOrbit(rawT);
+      } else {
+        const eased = easeOutCubic(rawT);
+        this.camera.position.lerpVectors(this.startPos, this.endPos, eased);
+        this.controls.target.lerpVectors(this.startTarget, this.endTarget, eased);
+      }
       this.camera.lookAt(this.controls.target);
 
       if (rawT >= 1) {

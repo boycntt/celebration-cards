@@ -19,7 +19,7 @@ export const FallbackTree2D: React.FC<FallbackTree2DProps> = ({
   const openedSet = new Set(openedCardIds);
 
   return (
-    <div className="relative min-h-screen w-full overflow-y-auto bg-gradient-to-b from-[#161424] via-[#241D35] to-[#161424] px-4 pt-24 pb-28 text-[#FFF9F2]">
+    <div className="relative h-full w-full overflow-y-auto bg-gradient-to-b from-[#161424] via-[#241D35] to-[#161424] px-4 pt-24 pb-28 text-[#FFF9F2]">
       {/* Subtle radial glow */}
       <div
         aria-hidden="true"
@@ -73,6 +73,7 @@ export const FallbackTree2D: React.FC<FallbackTree2DProps> = ({
                 <div className="h-20 w-16 shrink-0 overflow-hidden rounded-xl border border-[#F3C677]/45 bg-[#FFF9F2]">
                   <SafePortraitImage
                     asset={card.media}
+                    thumbnail
                     fallbackLabel={`#${card.order}`}
                   />
                 </div>

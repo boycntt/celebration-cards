@@ -61,8 +61,10 @@ function buildActiveCardMeta(card, origin) {
     `<title>${title}</title>`,
     `<meta name="description" content="${description}" />`,
     `<meta name="theme-color" content="${themeColor}" />`,
+    `<link rel="canonical" href="${ogUrl}" />`,
     `<meta property="og:type" content="website" />`,
     `<meta property="og:locale" content="vi_VN" />`,
+    '<meta property="og:site_name" content="Thiệp Chúc Mừng" />',
     `<meta property="og:title" content="${title}" />`,
     `<meta property="og:description" content="${description}" />`,
     `<meta property="og:url" content="${ogUrl}" />`,
@@ -70,6 +72,12 @@ function buildActiveCardMeta(card, origin) {
 
   if (ogImage) {
     tags.push(`<meta property="og:image" content="${ogImage}" />`);
+    if (meta.ogImageWidth && meta.ogImageHeight) {
+      tags.push(
+        `<meta property="og:image:width" content="${Number(meta.ogImageWidth)}" />`,
+        `<meta property="og:image:height" content="${Number(meta.ogImageHeight)}" />`
+      );
+    }
   }
 
   tags.push(
@@ -77,6 +85,8 @@ function buildActiveCardMeta(card, origin) {
     `<meta name="twitter:title" content="${title}" />`,
     `<meta name="twitter:description" content="${description}" />`
   );
+
+  if (meta.noindex) tags.push('<meta name="robots" content="noindex, nofollow" />');
 
   if (ogImage) {
     tags.push(`<meta name="twitter:image" content="${ogImage}" />`);
@@ -120,7 +130,7 @@ export function createOgMetaHandler({ distDir, manifest }) {
   }
 
   return function ogMetaHandler(req, res, next) {
-    if (req.method !== 'GET' || req.path.startsWith('/api')) {
+    if (!['GET', 'HEAD'].includes(req.method) || req.path.startsWith('/api')) {
       next();
       return;
     }
@@ -138,6 +148,11 @@ export function createOgMetaHandler({ distDir, manifest }) {
     res.setHeader('Content-Type', 'text/html; charset=utf-8');
 
     if (activeCard) {
+      if (activeCard.accessSlug === 'pkn2412' && req.path !== '/pkn2412') {
+        const query = req.originalUrl.indexOf('?');
+        res.redirect(308, '/pkn2412' + (query < 0 ? '' : req.originalUrl.slice(query)));
+        return;
+      }
       const origin = resolveOrigin(req);
       const html = injectMeta(template, buildActiveCardMeta(activeCard, origin));
       res.status(200).send(html);

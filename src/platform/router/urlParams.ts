@@ -42,3 +42,14 @@ export function buildCardUrl(
 
   return url.toString();
 }
+
+/**
+ * Returns the single public URL for a card. Keep this separate from the
+ * navigable URL so sharing, canonical metadata, and aliases can never leak
+ * query parameters or the legacy /card prefix.
+ */
+export function buildCanonicalCardUrl(accessSlug: string): string {
+  const url = new URL(window.location.origin);
+  url.pathname = `/${accessSlug.trim().toLowerCase()}`;
+  return url.toString();
+}

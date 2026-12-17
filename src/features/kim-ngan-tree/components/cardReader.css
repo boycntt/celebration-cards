@@ -1,0 +1,34 @@
+[data-reader-motion="opening"] {
+  animation: kn-veil 300ms ease-out both;
+}
+
+[data-reader-motion="closing"] {
+  animation: kn-veil-out 240ms ease-in both;
+}
+
+[data-reader-motion="opening"] > article {
+  animation: kn-card-open 360ms cubic-bezier(.18,.82,.22,1) both;
+}
+
+[data-reader-motion="closing"] > article {
+  animation: kn-card-close 240ms ease-in both;
+}
+
+@keyframes kn-veil {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes kn-veil-out {
+  to { opacity: 0; }
+}
+
+@keyframes kn-card-open {
+  from { transform: perspective(1000px) translateY(22px) rotateX(14deg) scale(.62); }
+  to { transform: none; }
+}
+
+@keyframes kn-card-close {
+  from { transform: none; }
+  to { transform: perspective(1000px) translateY(14px) rotateY(-32deg) scale(.48); }
+}

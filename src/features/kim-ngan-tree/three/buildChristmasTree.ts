@@ -74,39 +74,62 @@ function createStarGeometry(outerRadius = 0.28, innerRadius = 0.12, depth = 0.07
   return geo;
 }
 
-/**
- * Smooth bell-curved pine tier using LatheGeometry so the silhouette flows organically.
- */
-function createSmoothPineTierGeometry(radius: number, height: number, radialSegments = 48): THREE.LatheGeometry {
-  const points: THREE.Vector2[] = [];
-  const steps = 12;
-  for (let i = 0; i <= steps; i++) {
-    const t = i / steps; // 0 = bottom, 1 = top
-    const y = (t - 0.5) * height;
-    // Slight bell-curve flare at the base, tapering smoothly to the tip
-    const r = radius * Math.pow(1 - t, 0.82) * (1 + 0.08 * Math.sin(t * Math.PI));
-    points.push(new THREE.Vector2(Math.max(0.01, r), y));
+// One branch points along +Z. Overlapping tapered fans form ridges of needles.
+function createBough() {
+  const vertices: number[] = [];
+  for (let i = 0; i < 9; i++) {
+    const z = i / 10;
+    const width = 0.21 * (1 - z * 0.82);
+    const y = 0.12 * z * z;
+    for (const side of [-1, 1]) {
+      vertices.push(
+        0, y + 0.06, z,
+        side * width, y - 0.04, z + 0.18,
+        0, y + 0.07, z + 0.32
+      );
+    }
   }
-  const geo = new THREE.LatheGeometry(points, radialSegments);
-  geo.computeVertexNormals();
-  return geo;
+  const geometry = new THREE.BufferGeometry();
+  geometry.setAttribute('position', new THREE.Float32BufferAttribute(vertices, 3));
+  geometry.computeVertexNormals();
+  return geometry;
 }
 
-/**
- * Smooth snow-flocked mantle hugging the upper slope of a pine tier.
- */
-function createSmoothSnowCapGeometry(radius: number, height: number, radialSegments = 48): THREE.LatheGeometry {
-  const points: THREE.Vector2[] = [];
-  const steps = 10;
-  for (let i = 0; i <= steps; i++) {
-    const t = i / steps;
-    const y = (t - 0.5) * height;
-    const r = radius * Math.pow(1 - t, 0.8) * (1 + 0.07 * Math.sin(t * Math.PI)) + 0.015;
-    points.push(new THREE.Vector2(Math.max(0.012, r), y));
+function addBranches(group: THREE.Group, theme: ChristmasTreeTheme) {
+  const geometry = createBough();
+  const rows = 19;
+  const count = rows * (36 + 18) / 2;
+  const branches = new THREE.InstancedMesh(geometry,
+    new THREE.MeshStandardMaterial({ side: THREE.DoubleSide, roughness: 0.88 }), count * 2);
+  const pose = new THREE.Object3D();
+  const green = new THREE.Color(theme.pineColor);
+  const snow = new THREE.Color(theme.snowFlockedColor);
+  const tint = new THREE.Color();
+  let index = 0;
+  for (let row = 0; row < rows; row++) {
+    const y = 0.56 + row * 0.154;
+    const radius = treeRadiusAt(y);
+    for (let j = 0; j < 36 - row; j++) {
+      const angle = (j + row * 0.38197) * Math.PI * 2 / (36 - row);
+      const variation = 0.5 + 0.5 * Math.sin(index * 12.73 + row);
+      const length = Math.min(radius * 0.81, 0.62 + variation * 0.13);
+      const base = radius - length * 0.96;
+      pose.position.set(Math.sin(angle) * base, y + length * 0.39, Math.cos(angle) * base);
+      pose.rotation.set(0.48 + variation * 0.22, angle, 0, 'YXZ');
+      pose.scale.set(length * 1.32, length, length);
+      pose.updateMatrix();
+      branches.setMatrixAt(index, pose.matrix);
+      branches.setColorAt(index++, tint.copy(green).multiplyScalar(0.8 + variation * 1.4));
+      // Shorter frosted layer leaves an irregular fringe of green.
+      pose.position.y += length * 0.085;
+      pose.scale.multiplyScalar(0.65 + variation * 0.31);
+      pose.updateMatrix();
+      branches.setMatrixAt(index, pose.matrix);
+      branches.setColorAt(index++, tint.copy(snow).lerp(green, 0.12 + variation * 0.3));
+    }
   }
-  const geo = new THREE.LatheGeometry(points, radialSegments);
-  geo.computeVertexNormals();
-  return geo;
+  branches.receiveShadow = true;
+  group.add(branches);
 }
 
 function createVelvetBow(
@@ -140,6 +163,10 @@ function createVelvetBow(
 
   bow.add(leftLoop, rightLoop, knot, leftTail, rightTail);
   return bow;
+}
+
+function treeRadiusAt(y: number): number {
+  return Math.max(0.05, (3.62 - y) * 0.50);
 }
 
 export function buildChristmasTree(partialTheme?: Partial<ChristmasTreeTheme>): ChristmasTreeHandle {
@@ -219,35 +246,60 @@ export function buildChristmasTree(partialTheme?: Partial<ChristmasTreeTheme>): 
     group.add(giftGroup);
   }
 
-  // 2. Smooth Snow-Flocked Foliage Tiers (5 curved organic tiers)
-  const pineMat = new THREE.MeshStandardMaterial({
-    color: theme.pineColor,
-    roughness: 0.76,
-    metalness: 0.04,
-  });
+  const core = new THREE.Mesh(new THREE.ConeGeometry(1.32, 3.06, 32),
+    new THREE.MeshStandardMaterial({ color: theme.pineColor, roughness: 0.92 }));
+  core.position.y = 2.03;
+  core.castShadow = true;
+  foliageGroup.add(core);
+  addBranches(foliageGroup, theme);
 
-  const tierSpecs = [
-    { radius: 1.54, height: 1.18, y: 1.08 },
-    { radius: 1.3, height: 1.05, y: 1.68 },
-    { radius: 1.04, height: 0.95, y: 2.22 },
-    { radius: 0.78, height: 0.84, y: 2.72 },
-    { radius: 0.52, height: 0.74, y: 3.18 },
-  ];
-
-  for (let i = 0; i < tierSpecs.length; i++) {
-    const t = tierSpecs[i];
-    const tierGeo = createSmoothPineTierGeometry(t.radius, t.height, 48);
-    const tierMesh = new THREE.Mesh(tierGeo, pineMat);
-    tierMesh.position.y = t.y;
-    tierMesh.castShadow = true;
-    tierMesh.receiveShadow = true;
-    foliageGroup.add(tierMesh);
-
-    const snowCapGeo = createSmoothSnowCapGeometry(t.radius * 0.88, t.height * 0.54, 48);
-    const snowCap = new THREE.Mesh(snowCapGeo, snowMat);
-    snowCap.position.y = t.y + t.height * 0.24;
-    foliageGroup.add(snowCap);
+  // A fine champagne garland gives the tree a clear festive silhouette without
+  // relying on expensive per-light effects.
+  const garlandPoints: THREE.Vector3[] = [];
+  const garlandSteps = 240;
+  for (let i = 0; i <= garlandSteps; i++) {
+    const t = i / garlandSteps;
+    const angle = t * Math.PI * 10 + 0.4;
+    const y = 0.66 + t * 2.68 + 0.065 * Math.cos(angle * 3);
+    const radius = treeRadiusAt(y) + 0.07;
+    garlandPoints.push(new THREE.Vector3(Math.cos(angle) * radius, y, Math.sin(angle) * radius));
   }
+  const garlandCurve = new THREE.CatmullRomCurve3(garlandPoints);
+  const garlandGeo = new THREE.TubeGeometry(
+    garlandCurve,
+    garlandSteps,
+    0.014,
+    6,
+    false
+  );
+  const garlandMat = new THREE.MeshStandardMaterial({
+    color: '#F7D794',
+    emissive: '#B7791F',
+    emissiveIntensity: 0.24,
+    metalness: 0.82,
+    roughness: 0.2,
+  });
+  const garland = new THREE.Mesh(garlandGeo, garlandMat);
+  foliageGroup.add(garland);
+
+  // Glossy ornaments break up the smooth pine layers and add depth from every
+  // camera angle. The layout is deterministic so visual focus remains stable.
+  const ornamentGeo = new THREE.SphereGeometry(0.065, 16, 12);
+  const colors = [theme.crimsonBowColor, theme.warmGoldColor, theme.blushPinkColor].map(c => new THREE.Color(c));
+  const ornaments = new THREE.InstancedMesh(ornamentGeo,
+    new THREE.MeshStandardMaterial({ metalness: 0.36, roughness: 0.19 }), 36);
+  const pose = new THREE.Object3D();
+  for (let i = 0; i < ornaments.count; i++) {
+    const y = 0.72 + i * 0.07;
+    const angle = i * 2.39996;
+    const radius = treeRadiusAt(y) + 0.06;
+    pose.position.set(Math.cos(angle) * radius, y, Math.sin(angle) * radius);
+    pose.scale.setScalar(1.25 - i * 0.012);
+    pose.updateMatrix();
+    ornaments.setMatrixAt(i, pose.matrix);
+    ornaments.setColorAt(i, colors[i % colors.length]);
+  }
+  foliageGroup.add(ornaments);
 
   // 3. Crimson Velvet Bows (smoother geometry)
   const velvetMat = new THREE.MeshStandardMaterial({
@@ -302,11 +354,7 @@ export function buildChristmasTree(partialTheme?: Partial<ChristmasTreeTheme>): 
 
   for (let i = 0; i < lightCount; i++) {
     const t = i / (lightCount - 1);
-    const y = 0.72 + t * 2.68;
-    const radius = THREE.MathUtils.lerp(1.48, 0.34, t) + (i % 2 === 0 ? 0.035 : -0.015);
-    const angle = t * Math.PI * 11.5;
-
-    dummy.position.set(Math.cos(angle) * radius, y, Math.sin(angle) * radius);
+    garlandCurve.getPointAt(t, dummy.position);
     dummy.scale.setScalar(0.85 + (i % 3) * 0.14);
     dummy.updateMatrix();
     fairyLights.setMatrixAt(i, dummy.matrix);
@@ -340,6 +388,14 @@ export function buildChristmasTree(partialTheme?: Partial<ChristmasTreeTheme>): 
   starGroup.add(starMesh);
 
   const haloTexture = createRadialGlowTexture('rgba(255, 249, 235, 0.95)', 'rgba(243, 198, 119, 0.45)');
+  const glowGeometry = new THREE.BufferGeometry().setFromPoints(
+    Array.from({ length: lightCount }, (_, i) => garlandCurve.getPointAt(i / (lightCount - 1)))
+  );
+  const glow = new THREE.PointsMaterial({
+    map: haloTexture, size: 0.53, transparent: true, opacity: 0.64,
+    depthWrite: false, blending: THREE.AdditiveBlending,
+  });
+  foliageGroup.add(new THREE.Points(glowGeometry, glow));
   const haloMat = new THREE.SpriteMaterial({
     map: haloTexture,
     color: theme.warmGoldColor,

@@ -22,7 +22,7 @@ export const WelcomeOverlay: React.FC<WelcomeOverlayProps> = ({
 
   return (
     <div
-      className="fixed inset-0 z-40 flex items-center justify-center bg-[#161424]/78 px-4 py-6 backdrop-blur-md transition-opacity duration-500"
+      className="fixed inset-0 z-40 flex flex-col items-center overflow-y-auto bg-[#100e20]/65 px-4 pt-16 pb-6 backdrop-blur-sm"
       role="dialog"
       aria-modal="true"
       aria-labelledby="welcome-birthday-title"
@@ -49,7 +49,7 @@ export const WelcomeOverlay: React.FC<WelcomeOverlayProps> = ({
       </button>
 
       {/* Main Birthday-first Welcome Card */}
-      <div className="relative w-full max-w-md overflow-hidden rounded-3xl border border-[#F3C677]/35 bg-gradient-to-b from-[#241D35]/95 via-[#1C172B]/95 to-[#161424]/98 p-6 text-center shadow-[0_24px_70px_rgba(0,0,0,0.6)] sm:p-8">
+      <div className="relative my-auto w-full shrink-0 max-w-md overflow-hidden rounded-3xl border border-[#F3C677]/35 bg-gradient-to-b from-[#241D35]/95 via-[#1C172B]/95 to-[#161424]/98 p-6 text-center shadow-[0_24px_70px_rgba(0,0,0,0.6)] sm:p-8">
         {/* Corner champagne accents */}
         <div
           aria-hidden="true"
@@ -60,26 +60,14 @@ export const WelcomeOverlay: React.FC<WelcomeOverlayProps> = ({
           className="pointer-events-none absolute -bottom-10 -left-10 h-32 w-32 rounded-full bg-[#F2A7B5]/15 blur-2xl"
         />
 
-        {/* Hero Avatar Badge */}
-        <div className="relative mx-auto mb-5 w-fit">
-          <div className="relative h-28 w-28 overflow-hidden rounded-full border-2 border-[#F3C677] p-1 shadow-[0_0_30px_rgba(243,198,119,0.35)] sm:h-32 sm:w-32">
-            <div className="h-full w-full overflow-hidden rounded-full bg-[#FFF9F2]">
-              <SafePortraitImage
-                asset={persona.heroAvatar}
-                loading="eager"
-                fallbackLabel={persona.shortName}
-              />
-            </div>
+        <div className="relative mx-auto mb-6 aspect-[4/5] w-[clamp(7rem,22dvh,12rem)] rounded-t-full rounded-b-2xl border border-[#f6d99c] p-1 shadow-[0_0_40px_#f3c67730]">
+          <div className="h-full overflow-hidden rounded-t-full rounded-b-xl">
+            <SafePortraitImage asset={persona.heroAvatar} loading="eager" fallbackLabel={persona.shortName} />
           </div>
-          <span className="absolute -bottom-2 left-1/2 -translate-x-1/2 whitespace-nowrap rounded-full border border-[#F3C677]/60 bg-[#A62C3C] px-3 py-0.5 text-[11px] font-semibold tracking-[0.14em] text-[#FFF9F2] shadow-md">
-            {persona.eventDate} · BIRTHDAY
+          <span className="absolute -bottom-3 left-1/2 -translate-x-1/2 whitespace-nowrap rounded-full border border-[#F3C677]/70 bg-[#87263f] px-4 py-1 text-xs font-semibold tracking-[0.18em]">
+            ✦ {persona.eventDate} ✦
           </span>
         </div>
-
-        {/* Birthday-first Subtitle */}
-        <p className="mt-2 text-xs font-semibold uppercase tracking-[0.22em] text-[#F3C677]">
-          {persona.eventDate} • Happy Birthday
-        </p>
 
         {/* Main Title */}
         <h1
@@ -111,7 +99,7 @@ export const WelcomeOverlay: React.FC<WelcomeOverlayProps> = ({
         </button>
 
         <p className="mt-3 text-[11px] text-[#F6F4F0]/55">
-          Chạm để thắp sáng đèn champagne &amp; bật giai điệu 24/12
+          {isMuted ? 'Mở thiệp trong yên lặng' : 'Giai điệu hộp nhạc sẽ vang lên khi mở thiệp'}
         </p>
       </div>
     </div>

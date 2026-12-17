@@ -37,6 +37,7 @@ function disposeMaterial(mat: THREE.Material): void {
 function disposeSceneResources(scene: THREE.Scene): void {
   scene.traverse((obj) => {
     if (obj instanceof THREE.Mesh || obj instanceof THREE.Points || obj instanceof THREE.Sprite) {
+      if (obj instanceof THREE.InstancedMesh) obj.dispose();
       if (obj.geometry) {
         obj.geometry.dispose();
       }
@@ -150,6 +151,11 @@ export const TreeSceneCanvas: React.FC<TreeSceneCanvasProps> = ({
     scene.fog = new THREE.FogExp2(skyColor, 0.042);
 
     const camera = new THREE.PerspectiveCamera(45, width / height, 0.1, 45);
+    const fitTree = () => {
+      camera.zoom = Math.min(1, camera.aspect / 0.74);
+      camera.updateProjectionMatrix();
+    };
+    fitTree();
 
     // LightingRig
     const ambientLight = new THREE.AmbientLight('#fff2e6', 0.65);
@@ -282,7 +288,7 @@ export const TreeSceneCanvas: React.FC<TreeSceneCanvasProps> = ({
       const w = Math.max(1, entry.contentRect.width);
       const h = Math.max(1, entry.contentRect.height);
       camera.aspect = w / h;
-      camera.updateProjectionMatrix();
+      fitTree();
       renderer.setSize(w, h);
     });
     resizeObserver.observe(container);
@@ -349,19 +355,12 @@ export const TreeSceneCanvas: React.FC<TreeSceneCanvasProps> = ({
     if (activeCardId) {
       const vecs = cardsHandle.getCardFocusVectors(activeCardId);
       if (vecs) {
-        let notified = false;
-        const notifyFocused = () => {
-          if (notified) return;
-          notified = true;
-          callbacksRef.current.onCardFocused?.(activeCardId);
-        };
-        const safetyTimer = window.setTimeout(notifyFocused, reducedMotion ? 50 : 750);
+        let cancelled = false;
         rig.focusCard(vecs.position, vecs.normal, reducedMotion, () => {
-          window.clearTimeout(safetyTimer);
-          notifyFocused();
+          if (!cancelled && !reducedMotion) callbacksRef.current.onCardFocused?.(activeCardId);
         });
         return () => {
-          window.clearTimeout(safetyTimer);
+          cancelled = true;
         };
       } else {
         callbacksRef.current.onCardFocused?.(activeCardId);
@@ -398,7 +397,10 @@ export const TreeSceneCanvas: React.FC<TreeSceneCanvasProps> = ({
     <div
       ref={containerRef}
       className={`relative w-full h-full select-none ${className}`}
-      style={{ touchAction: 'none' }}
+      style={{
+        touchAction: 'none',
+        background: 'radial-gradient(ellipse at 50% 78%, #674056 0%, #302943 34%, #11192f 68%, #060d1e)',
+      }}
       aria-label="Cây thông Noel 3D phủ tuyết của Phan Kim Ngân"
     />
   );
