@@ -6,12 +6,12 @@
     return null;
   }
 
-  const cardPrefixed = cleaned.match(/^\/card\/([a-z0-9-]+)$/i);
+  const cardPrefixed = cleaned.match(/^\/card\/([a-z0-9_-]+)$/i);
   if (cardPrefixed && cardPrefixed[1]) {
     return cardPrefixed[1].toLowerCase();
   }
 
-  const directSlug = cleaned.match(/^\/([a-z0-9-]+)$/i);
+  const directSlug = cleaned.match(/^\/([a-z0-9_-]+)$/i);
   if (directSlug && directSlug[1]) {
     return directSlug[1].toLowerCase();
   }

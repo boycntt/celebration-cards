@@ -1,6 +1,21 @@
 {
   "cards": [
     {
+      "accessSlug": "hpbd_pkn",
+      "status": "active",
+      "validFrom": "2026-01-01T00:00:00+07:00",
+      "validTo": "2099-12-31T23:59:59+07:00",
+      "meta": {
+        "title": "Happy Birthday Kim Ngân ♡",
+        "description": "Một món quà nhỏ dành riêng cho Ngân vào ngày 25.12.",
+        "ogImage": "/assets/hpbd_pkn/preview.png",
+        "ogImageWidth": 1200,
+        "ogImageHeight": 630,
+        "noindex": true,
+        "themeColor": "#FFF9F2"
+      }
+    },
+    {
       "accessSlug": "pkn2512",
       "legacySlug": "pkn2412",
       "status": "active",
