@@ -33,7 +33,7 @@ export default function Birthday() {
   useDocumentHead({
     title: 'Happy Birthday Kim Ngân ♡',
     description: 'Một món quà nhỏ dành riêng cho Ngân vào ngày 25.12.',
-    canonicalUrl: buildCanonicalCardUrl('hpbd_pkn'),
+    canonicalUrl: buildCanonicalCardUrl('birthday-pkn'),
     themeColor: '#FFF9F2',
   });
   useEffect(() => {

@@ -13,7 +13,7 @@ export function BirthdayKeepsake({ next, notify }: ChapterProps) {
     if (!revealed && ++taps.current === 5) reveal(true);
   }
   async function share() {
-    const url = buildCanonicalCardUrl('hpbd_pkn');
+    const url = buildCanonicalCardUrl('birthday-pkn');
     try {
       if (navigator.share) {
         await navigator.share({ title: document.title, url });
