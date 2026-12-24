@@ -45,7 +45,7 @@ function Pine({
                     key={j}
                     transform={`translate(${74 * t} ${119 - 23 * t * t})`}
                   >
-                    <circle r="15" fill="url(#shine)" />
+                    <circle className="fairy-light" r="15" fill="url(#shine)" />
                     <circle r="3" fill="#fff7b2" />
                   </g>
                 );
@@ -65,8 +65,9 @@ function Pine({
       ))}
       {lit && (
         <g transform="translate(0 -305)">
-          <circle r="60" fill="url(#shine)" />
+          <circle className="tree-glow" r="60" fill="url(#shine)" />
           <path
+            className="tree-star"
             fill="#ffe590"
             d="M0 -24L6 -8 24 -7 10 5 15 22 0 12 -15 22 -10 5 -24 -7 -6 -8Z"
           />
@@ -208,14 +209,17 @@ export function Village() {
               height="34"
               fill={i === 2 ? "#dd8b32" : "#ad2533"}
             />
-            <path stroke="#ee4842" strokeWidth="9" d="M-2-32h48" />
             <path stroke="#ffcc6d" strokeWidth="7" d="M22 0v-36" />
-            <path
-              fill="none"
-              stroke="#ffcc6d"
-              strokeWidth="3"
-              d="M22-36c-30 0-18-24 0 0 27 0 16-23 0 0"
-            />
+            <g className="gift-lid">
+              <path stroke="#ee4842" strokeWidth="9" d="M-2-32h48" />
+
+              <path
+                fill="none"
+                stroke="#ffcc6d"
+                strokeWidth="3"
+                d="M22-36c-30 0-18-24 0 0 27 0 16-23 0 0"
+              />
+            </g>
           </g>
         ))}
       </g>
