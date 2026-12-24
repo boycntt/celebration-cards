@@ -6,6 +6,7 @@ const CARD_COMPONENTS: Record<
   string,
   React.LazyExoticComponent<React.ComponentType>
 > = {
+  christmas: React.lazy(() => import('./christmas')),
   pkn2512: React.lazy(() => import('./pkn2512')),
   'birthday-pkn': React.lazy(() => import('./hpbd_pkn')),
   vvntx2011: React.lazy(() => import('./vvntx2011')),

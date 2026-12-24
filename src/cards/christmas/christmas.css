@@ -1,0 +1,285 @@
+.noel {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  height: 100vh;
+  height: 100dvh;
+  min-height: 520px;
+  background: radial-gradient(
+    ellipse at 50% 105%,
+    #f6be96 0%,
+    #588ab0 23%,
+    #174568 48%,
+    #09233e 76%,
+    #06192f
+  );
+  color: #fff8e3;
+  text-align: center;
+  font-family: "Lora Variable", serif;
+}
+.noel::before,
+.noel::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  background-image:
+    radial-gradient(circle at 32% 21%, #fff9 1px, transparent 1.5px),
+    radial-gradient(circle at 78% 72%, #fff6 0.7px, transparent 1.2px);
+  background-size:
+    139px 123px,
+    89px 83px;
+}
+.noel::after {
+  background-size:
+    219px 175px,
+    173px 151px;
+  transform: rotate(180deg);
+  opacity: 0.7;
+}
+.noel .village {
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 100%;
+  height: min(72%, 50vw);
+  z-index: -1;
+}
+.noel header {
+  position: absolute;
+  right: clamp(16px, 3vw, 46px);
+  top: clamp(16px, 4vh, 38px);
+  display: flex;
+  gap: 10px;
+  z-index: 1;
+}
+.noel button {
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  border-radius: 100px;
+  font:
+    600 14px system-ui,
+    sans-serif;
+  transition:
+    background 0.2s,
+    transform 0.2s;
+}
+.noel button:hover {
+  transform: translateY(-2px);
+  background: #ffffff26;
+}
+.noel button:focus-visible {
+  outline: 3px solid #efb754;
+  outline-offset: 4px;
+}
+.noel header button,
+.noel .dismiss {
+  width: 44px;
+  height: 44px;
+  border: 1px solid #ffffff45;
+  background-color: #ffffff09;
+}
+.noel button svg {
+  width: 19px;
+  height: 19px;
+}
+.noel [aria-pressed="false"] svg {
+  opacity: 0.5;
+}
+.noel section {
+  position: absolute;
+  top: 42%;
+  left: 0;
+  width: 100%;
+  transform: translateY(-50%);
+}
+.noel .star {
+  font-size: min(6vh, 11vw);
+  line-height: 1;
+  color: #ffe19a;
+  text-shadow: 0 0 22px #ffc85c;
+  margin: 0 auto 1.6vh;
+}
+.noel .star:before,
+.noel .star:after {
+  content: "✧";
+  display: inline-block;
+  font-size: 0.43em;
+  margin: 0 1em;
+  vertical-align: middle;
+  transform: translateY(35%);
+}
+.noel h1 {
+  font-size: min(12.8vh, 10vw);
+  line-height: 1.08;
+  letter-spacing: -0.055em;
+  font-weight: 500;
+  text-shadow: 0 5px 22px #00173555;
+}
+.noel em {
+  display: block;
+  color: #ffda92;
+  font-size: 0.78em;
+  line-height: 1.04;
+  letter-spacing: -0.06em;
+  font-weight: 400;
+}
+.noel section p {
+  font-size: clamp(16px, 2.4vh, 23px);
+  margin: 2.6vh 16px 4vh;
+}
+.noel .gift {
+  background: #b92e36;
+  color: white;
+  box-shadow:
+    0 7px 18px #29132538,
+    inset 0 0 0 1px #ffd69d59;
+  border: 1px solid #841f2b;
+  padding: 16px 30px;
+  font-size: 16px;
+}
+.noel .gift:hover {
+  background: #ce3841;
+}
+.noel .flakes {
+  position: absolute;
+  inset: -10% 0 0;
+  pointer-events: none;
+}
+.noel .flakes i {
+  position: absolute;
+  background: white;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  animation: drift linear infinite;
+  opacity: 0.65;
+}
+@keyframes drift {
+  0% {
+    opacity: 0;
+    transform: translate(-25px, -15vh);
+  }
+  25%,
+  75% {
+    opacity: 0.65;
+  }
+  100% {
+    opacity: 0;
+    transform: translate(35px, 20vh);
+  }
+}
+.noel dialog {
+  margin: auto;
+  max-width: min(450px, 92vw);
+  max-height: 90dvh;
+  background: #fff9eb;
+  color: #163849;
+  border-radius: 20px;
+}
+.noel dialog::backdrop {
+  background: #021327aa;
+  backdrop-filter: blur(5px);
+}
+.noel article {
+  padding: 44px clamp(22px, 5vw, 46px);
+  font-size: 17px;
+  line-height: 1.65;
+}
+.noel .dismiss {
+  position: absolute;
+  right: 8px;
+  top: 8px;
+}
+.noel article > svg {
+  color: #bb3038;
+  margin: auto;
+}
+.noel h2 {
+  font-size: 30px;
+  font-style: italic;
+  margin: 12px auto;
+}
+.noel article p {
+  margin-bottom: 16px;
+}
+.noel article .gift {
+  margin-top: 12px;
+}
+.noel input {
+  width: 100%;
+  padding: 10px;
+  border: 1px solid #cfc6b2;
+  border-radius: 8px;
+  font: 14px system-ui;
+  margin: 10px auto;
+}
+@media (max-aspect-ratio: 6/5) {
+  .noel .village {
+    width: 140%;
+    height: 52%;
+  }
+  .noel .cottages {
+    transform: translateX(120px);
+  }
+  .noel .holiday-tree {
+    transform: translateX(-80px);
+  }
+  .noel h1 {
+    font-size: 14vw;
+  }
+  .noel section {
+    top: 39%;
+  }
+}
+@media (max-aspect-ratio: 4/5) {
+  .noel .village {
+    width: 192%;
+    height: min(46%, 90vw);
+  }
+  .noel .cottages {
+    transform: translateX(230px);
+  }
+  .noel .holiday-tree {
+    transform: translateX(-183px);
+  }
+  .noel h1 {
+    font-size: 16.5vw;
+  }
+  .noel section {
+    top: 40%;
+  }
+  .noel section p {
+    font-size: clamp(15px, 4.4vw, 21px);
+  }
+}
+@media (max-height: 600px) and (orientation: landscape) {
+  .noel {
+    min-height: 360px;
+  }
+  .noel section {
+    top: 44%;
+  }
+  .noel .gift {
+    padding: 11px 22px;
+  }
+  .noel section p {
+    margin: 10px auto 16px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .noel button {
+    transition: none;
+  }
+}
+@media (max-aspect-ratio: 4/5) and (max-height: 720px) {
+  .noel .village {
+    height: 40%;
+  }
+  .noel section p {
+    margin: 14px 12px 18px;
+  }
+}
