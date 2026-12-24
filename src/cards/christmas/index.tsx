@@ -1,4 +1,6 @@
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
+import { Delivery } from "./Delivery";
+import { Ornaments } from "./Ornaments";
 import { Check, Copy, Mail, Snowflake, X, Share2, Heart } from "lucide-react";
 import "@fontsource-variable/lora";
 import "@fontsource-variable/lora/wght-italic.css";
@@ -12,7 +14,7 @@ const messages = {
     share: "Share this card",
     copy: "Copy link",
     copied: "Link copied",
-    snow: "Falling snow",
+    motion: "Snow and animations",
     close: "Close",
     title: "Dear friend,",
     wish: "May you find a little Christmas magic in the ordinary things. A familiar voice on the phone, a warm drink in your hands, a reason to laugh until your cheeks hurt.",
@@ -24,7 +26,7 @@ const messages = {
     share: "Chia sẻ thiệp",
     copy: "Sao chép liên kết",
     copied: "Đã sao chép",
-    snow: "Tuyết rơi",
+    motion: "Tuyết và hiệu ứng động",
     close: "Đóng",
     title: "Gửi bạn,",
     wish: "Chúc bạn tìm thấy chút phép màu Giáng sinh trong những điều bình dị. Một giọng nói thân quen qua điện thoại, một tách trà nóng trong tay, một câu chuyện khiến bạn cười đến mỏi cả má.",
@@ -45,9 +47,15 @@ const flakes = Array.from({ length: 94 }, (_, i) => (
 ));
 export default function Christmas() {
   const [lang, setLang] = useState<"en" | "vi">("vi");
-  const [snow, setSnow] = useState(
+  const [motion, setMotion] = useState(
     () => !matchMedia("(prefers-reduced-motion: reduce)").matches,
   );
+  useEffect(() => {
+    const preference = matchMedia("(prefers-reduced-motion: reduce)");
+    const sync = () => setMotion(!preference.matches);
+    preference.addEventListener("change", sync);
+    return () => preference.removeEventListener("change", sync);
+  }, []);
   const [sharing, setSharing] = useState(false);
   const [copied, setCopied] = useState(false);
   const dialog = useRef<HTMLDialogElement>(null);
@@ -68,9 +76,18 @@ export default function Christmas() {
     }
   }
   return (
-    <main className="noel" lang={lang}>
+    <main className="noel" lang={lang} data-motion={motion}>
       <Village />
-      {snow && (
+      <Ornaments />
+      <Delivery
+        motion={motion}
+        label={
+          lang === "vi"
+            ? "Xem lại cảnh ông già Noel gửi thiệp"
+            : "Replay Santa delivering the card"
+        }
+      />
+      {motion && (
         <div aria-hidden="true" className="flakes">
           {flakes}
         </div>
@@ -83,10 +100,10 @@ export default function Christmas() {
           {lang === "en" ? "VI" : "EN"}
         </button>
         <button
-          aria-pressed={snow}
-          aria-label={m.snow}
-          title={m.snow}
-          onClick={() => setSnow(!snow)}
+          aria-pressed={motion}
+          aria-label={m.motion}
+          title={m.motion}
+          onClick={() => setMotion(!motion)}
         >
           <Snowflake />
         </button>
